@@ -11,7 +11,25 @@ await writeFile(
   join(dist, "server", "index.js"),
   `export default {
   async fetch(request, env) {
-    return env.ASSETS.fetch(request);
+    const url = new URL(request.url);
+
+    if (url.pathname === "/") {
+      return Response.redirect(new URL("/it/", url), 307);
+    }
+
+    let response = await env.ASSETS.fetch(request);
+    const isDocumentRoute =
+      request.method === "GET" &&
+      response.status === 404 &&
+      !url.pathname.split("/").pop()?.includes(".");
+
+    if (isDocumentRoute) {
+      const documentUrl = new URL(url);
+      documentUrl.pathname = \`\${url.pathname.replace(/\\/$/, "")}/index.html\`;
+      response = await env.ASSETS.fetch(new Request(documentUrl, request));
+    }
+
+    return response;
   },
 };
 `,
