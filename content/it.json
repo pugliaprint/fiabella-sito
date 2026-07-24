@@ -1,0 +1,98 @@
+{
+  "nav": {
+    "stories": "Le storie",
+    "features": "Come funziona",
+    "parents": "Per i genitori",
+    "download": "Scarica l'app"
+  },
+  "hero": {
+    "eyebrow": "Benvenuti nel Regno di Fiabella",
+    "title": "Ogni sera, una nuova magia.",
+    "subtitle": "Fiabe classiche e libri illustrati da leggere, ascoltare e raccontare con la propria voce. Ogni sera, insieme.",
+    "age": "Pensata per bambini dai 3 ai 7 anni",
+    "microcopy": "Gratis da scaricare · alcune fiabe sempre gratuite · 3 giorni di prova sull'abbonamento"
+  },
+  "modes": {
+    "eyebrow": "Un piccolo rito tutto vostro",
+    "title": "Un piccolo rito, tre modi di viverlo.",
+    "intro": "Ogni storia si può vivere come preferite, sera dopo sera.",
+    "items": [
+      {
+        "title": "Leggi insieme",
+        "text": "Sfogliate le pagine illustrate a ritmo vostro, senza fretta."
+      },
+      {
+        "title": "Ascolta",
+        "text": "Riascoltate le voci che avete registrato, ogni volta che volete."
+      },
+      {
+        "title": "Registra la tua voce",
+        "text": "La tua voce, pagina dopo pagina: la storia diventa un ricordo che resta."
+      }
+    ],
+    "link": "Scopri la registrazione vocale"
+  },
+  "voice": {
+    "eyebrow": "Una presenza, anche quando sei lontano",
+    "title": "La voce che conoscono. La storia che ameranno.",
+    "text": "Registra la tua voce mentre racconti, pagina dopo pagina. Il tuo bambino potrà riascoltarla ogni sera, anche quando non ci sei.",
+    "detail": "Nessun limite, nessuna fretta: puoi cancellare e rifare ogni registrazione quando vuoi.",
+    "privacy": "Le tue registrazioni restano solo sul tuo dispositivo. Non vengono mai caricate online."
+  },
+  "library": {
+    "eyebrow": "Il prato delle storie",
+    "title": "Fiabe classiche e libri illustrati originali.",
+    "text": "Le fiabe che conosci da sempre, e nuove storie originali nate per Fiabella. Ogni pagina, una morale da scoprire insieme.",
+    "classic": "Fiabe classiche",
+    "books": "Libri illustrati originali",
+    "free": "Gratis"
+  },
+  "values": {
+    "eyebrow": "Crescere attraverso le storie",
+    "title": "Piccole storie, grandi valori.",
+    "text": "Ogni fiaba nasconde una morale vera. Un'occasione per parlarne insieme, dopo l'ultima pagina."
+  },
+  "bedtime": {
+    "eyebrow": "La cameretta si riempie di stelle",
+    "title": "Quando arriva la sera, Fiabella si spegne piano.",
+    "text": "La Modalità buonanotte oscura lo schermo mantenendo solo la voce che il tuo bambino conosce. Un rituale che si spegne con dolcezza, non di colpo."
+  },
+  "languages": {
+    "eyebrow": "Un regno, quattro lingue",
+    "title": "Le storie viaggiano lontano.",
+    "text": "Italiano, inglese, francese e spagnolo: la stessa magia, in quattro lingue diverse.",
+    "labels": {
+      "it": "Italiano",
+      "en": "English",
+      "fr": "Français",
+      "es": "Español"
+    },
+    "phrases": {
+      "it": "C'era una volta, in un regno non molto lontano…",
+      "en": "Once upon a time, in a kingdom not so far away…",
+      "fr": "Il était une fois, dans un royaume pas si lointain…",
+      "es": "Érase una vez, en un reino no muy lejano…"
+    }
+  },
+  "parents": {
+    "eyebrow": "Dentro l'app, pensata per voi",
+    "title": "Pensata per i più piccoli. Pensata per voi.",
+    "text": "Un'interfaccia semplice per i bambini dai 3 ai 7 anni, pensata per essere gestita con fiducia dai genitori.",
+    "items": [
+      "Le registrazioni restano sul tuo dispositivo, non vengono mai caricate online.",
+      "Un controllo genitori protegge acquisti e abbonamento.",
+      "Funziona anche offline, perfetta per i viaggi in famiglia."
+    ]
+  },
+  "final": {
+    "eyebrow": "Il castello è ancora acceso",
+    "title": "La prossima storia sta per cominciare.",
+    "text": "Porta il Regno di Fiabella nella vostra routine della buonanotte.",
+    "closing": "Ogni sera, una nuova magia."
+  },
+  "footer": {
+    "privacy": "Privacy",
+    "contact": "Contatti",
+    "copyright": "© 2026 Fiabella. Tutti i diritti riservati."
+  }
+}

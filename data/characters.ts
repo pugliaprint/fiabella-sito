@@ -1,0 +1,23 @@
+export type CharacterAsset = {
+  src: string;
+  width: number;
+  height: number;
+  label: string;
+};
+
+/**
+ * Unico punto di sostituzione per i personaggi.
+ * Quando arrivano i nuovi scontorni, aggiorna soltanto `src` (e le dimensioni
+ * se cambiano): i componenti del sito non richiedono modifiche.
+ */
+export const characters = {
+  guizzino: { src: "/characters/guizzino.png", width: 1122, height: 1402, label: "Guizzino" },
+  nocciolina: { src: "/characters/nocciolina.png", width: 1122, height: 1402, label: "Nocciolina" },
+  fiocco: { src: "/characters/fiocco.png", width: 1122, height: 1402, label: "Fiocco" },
+  lina: { src: "/characters/lina.png", width: 1122, height: 1402, label: "Lina" },
+  gaiaLucyGioia: { src: "/characters/gaia-lucy-gioia.png", width: 1448, height: 1086, label: "Gaia, Lucy e Gioia" },
+  stella: { src: "/characters/stella.png", width: 1122, height: 1402, label: "Stella" },
+  princesses: { src: "/characters/principesse-gruppo.png", width: 1672, height: 941, label: "Le principesse di Fiabella" },
+} as const satisfies Record<string, CharacterAsset>;
+
+export type CharacterName = keyof typeof characters;

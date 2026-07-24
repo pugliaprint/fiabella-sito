@@ -1,0 +1,58 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { assets } from "@/data/assets";
+
+export function Header({ nav }: { nav: Record<string, string> }) {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [dark, setDark] = useState(true);
+
+  useEffect(() => {
+    const update = () => {
+      setScrolled(window.scrollY > 16);
+      const section = document.elementFromPoint(window.innerWidth / 2, 40)?.closest("section");
+      setDark(section?.getAttribute("data-header-theme") === "dark");
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  const close = () => setOpen(false);
+
+  return (
+    <header className={`site-header ${scrolled ? "is-scrolled" : ""} ${dark ? "is-dark" : "is-light"}`}>
+      <div className="nav-shell">
+        <a href="#hero" className="brand" aria-label="Fiabella, torna all'inizio" onClick={close}>
+          <Image src={assets.brand.appIcon.src} alt="" width={46} height={46} priority />
+          <span>Fiabella</span>
+        </a>
+        <button
+          type="button"
+          className="menu-toggle"
+          aria-expanded={open}
+          aria-controls="main-nav"
+          aria-label={open ? "Chiudi menu" : "Apri menu"}
+          onClick={() => setOpen((current) => !current)}
+        >
+          <i />
+          <i />
+          <i />
+        </button>
+        <nav id="main-nav" className={open ? "open" : ""} aria-label="Navigazione principale">
+          <a href="#storie" onClick={close}>{nav.stories}</a>
+          <a href="#come-funziona" onClick={close}>{nav.features}</a>
+          <a href="#genitori" onClick={close}>{nav.parents}</a>
+          <span className="language-pill" aria-label="Lingua corrente: italiano">IT</span>
+          <a className="button small" href="#scarica" onClick={close}>{nav.download}</a>
+        </nav>
+      </div>
+    </header>
+  );
+}
