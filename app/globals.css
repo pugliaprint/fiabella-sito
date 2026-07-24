@@ -241,8 +241,7 @@ h3 {
 
 .ground-image {
   object-fit: contain;
-  mix-blend-mode: multiply;
-  filter: brightness(1.42) saturate(1.05) contrast(1.04);
+  filter: drop-shadow(0 15px 12px rgba(18, 13, 48, 0.18));
 }
 
 .button {
@@ -408,12 +407,13 @@ h3 {
 
 .hero .scene-backdrop {
   object-position: center;
+  opacity: 0.72;
 }
 
 .hero .scene-veil {
   background:
-    linear-gradient(90deg, rgba(23, 20, 58, 0.96) 0%, rgba(23, 20, 58, 0.88) 38%, rgba(23, 20, 58, 0.36) 65%, rgba(23, 20, 58, 0.2) 100%),
-    linear-gradient(180deg, rgba(23, 20, 58, 0.2), rgba(23, 20, 58, 0.1) 66%, rgba(23, 20, 58, 0.55));
+    linear-gradient(90deg, rgba(23, 20, 58, 0.995) 0%, rgba(23, 20, 58, 0.97) 38%, rgba(23, 20, 58, 0.78) 65%, rgba(23, 20, 58, 0.58) 100%),
+    linear-gradient(180deg, rgba(23, 20, 58, 0.36), rgba(23, 20, 58, 0.2) 66%, rgba(23, 20, 58, 0.72));
 }
 
 .hero-grid {
@@ -554,6 +554,7 @@ h3 {
 
 .modes .scene-backdrop {
   object-position: center 62%;
+  opacity: 0.54;
 }
 
 .modes .scene-veil {
@@ -676,10 +677,11 @@ h3 {
 
 .voice .scene-backdrop {
   object-position: center;
+  opacity: 0.6;
 }
 
 .voice .scene-veil {
-  background: linear-gradient(90deg, rgba(37, 20, 65, 0.52), rgba(42, 23, 72, 0.72) 52%, rgba(31, 18, 60, 0.93) 78%);
+  background: linear-gradient(90deg, rgba(37, 20, 65, 0.88), rgba(42, 23, 72, 0.9) 52%, rgba(31, 18, 60, 0.97) 78%);
 }
 
 .voice-layout {
@@ -921,10 +923,11 @@ h3 {
 
 .bedtime .scene-backdrop {
   object-position: center;
+  opacity: 0.62;
 }
 
 .bedtime .scene-veil {
-  background: linear-gradient(180deg, rgba(9, 10, 45, 0.76), rgba(14, 14, 55, 0.44) 40%, rgba(8, 9, 40, 0.76));
+  background: linear-gradient(180deg, rgba(9, 10, 45, 0.95), rgba(14, 14, 55, 0.86) 40%, rgba(8, 9, 40, 0.95));
 }
 
 .bedtime-heading {
@@ -991,6 +994,7 @@ h3 {
 
 .languages .scene-backdrop {
   object-position: center;
+  opacity: 0.42;
 }
 
 .languages .scene-veil {
@@ -1196,6 +1200,7 @@ h3 {
 
 .parents-block .scene-backdrop {
   object-position: center 62%;
+  opacity: 0.46;
 }
 
 .parents-block .scene-veil {
@@ -1265,11 +1270,12 @@ h3 {
 
 .final-cta .scene-backdrop {
   object-position: center;
+  opacity: 0.62;
 }
 
 .final-cta .scene-veil {
   background:
-    linear-gradient(180deg, rgba(9, 8, 39, 0.82) 0%, rgba(12, 11, 48, 0.62) 45%, rgba(12, 10, 43, 0.95) 69%, rgba(12, 10, 43, 0.9) 100%),
+    linear-gradient(180deg, rgba(9, 8, 39, 0.95) 0%, rgba(12, 11, 48, 0.9) 45%, rgba(12, 10, 43, 0.98) 69%, rgba(12, 10, 43, 0.96) 100%),
     radial-gradient(circle at 50% 20%, rgba(56, 33, 114, 0.1), rgba(9, 7, 35, 0.5));
 }
 
@@ -1427,6 +1433,25 @@ footer {
   50% { opacity: 1; transform: translateY(5px); }
 }
 
+@media (max-width: 1320px) {
+  .tablet-preview {
+    width: 590px;
+  }
+
+  .hero-ground {
+    left: -4px;
+    width: 650px;
+  }
+
+  .hero-guizzino {
+    left: 0;
+  }
+
+  .hero-nocciolina {
+    right: -42px;
+  }
+}
+
 @media (max-width: 1220px) {
   .hero-grid {
     grid-template-columns: 53.5% 46.5%;
@@ -1478,12 +1503,12 @@ footer {
 
   .tablet-preview {
     top: 120px;
-    width: 54vw;
+    width: 46vw;
   }
 
   .hero-ground {
     top: 420px;
-    width: 58vw;
+    width: 50vw;
   }
 
   .hero-character {
@@ -1492,7 +1517,7 @@ footer {
   }
 
   .hero-nocciolina {
-    right: -32px;
+    right: 0;
     width: 124px;
   }
 

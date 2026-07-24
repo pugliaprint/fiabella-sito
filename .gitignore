@@ -6,3 +6,4 @@ dist/
 fiabella-codex-assets-v1/
 *.tgz
 *.tar.gz
+docs/qa/

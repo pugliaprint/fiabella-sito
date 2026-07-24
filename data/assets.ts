@@ -27,9 +27,9 @@ export const assets = {
     final: { src: "/scenes/la_magia_di_fiabella_sta_arrivando.png", width: 1672, height: 941, label: "Il castello di Fiabella sotto un cielo stellato" },
   },
   grounds: {
-    meadow: "/grounds/isola_di_prato_galleggiante_fantasy.png",
-    twilight: "/grounds/piattaforma_magica_al_tramonto.png",
-    stage: "/grounds/palco_incantato_con_lanterne_e_fiori.png",
+    meadow: "/extracted/isola_di_prato_galleggiante_fantasy.png",
+    twilight: "/extracted/piattaforma_magica_al_tramonto.png",
+    stage: "/extracted/palco_incantato_con_lanterne_e_fiori.png",
   },
   modeIcons: {
     read: "/icons/icon-leggi.png",

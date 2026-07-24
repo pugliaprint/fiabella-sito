@@ -12,8 +12,16 @@ export function Header({ nav }: { nav: Record<string, string> }) {
   useEffect(() => {
     const update = () => {
       setScrolled(window.scrollY > 16);
-      const section = document.elementFromPoint(window.innerWidth / 2, 40)?.closest("section");
-      setDark(section?.getAttribute("data-header-theme") === "dark");
+      const sections = Array.from(
+        document.querySelectorAll<HTMLElement>("section[data-header-theme]"),
+      );
+      const section =
+        sections.find((candidate) => {
+          const bounds = candidate.getBoundingClientRect();
+          return bounds.top <= 40 && bounds.bottom > 40;
+        }) ?? sections[0];
+
+      setDark(section?.dataset.headerTheme === "dark");
     };
     update();
     window.addEventListener("scroll", update, { passive: true });

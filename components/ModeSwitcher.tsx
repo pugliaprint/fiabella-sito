@@ -22,7 +22,6 @@ export function ModeSwitcher({ items }: { items: ModeItem[] }) {
             <p>{mode.label}</p>
             <h3>{item.title}</h3>
             <span>{item.text}</span>
-            {mode.key === "record" && <strong>La funzione più amata</strong>}
           </article>
         );
       })}

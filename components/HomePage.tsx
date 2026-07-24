@@ -193,9 +193,9 @@ export function HomePage({ copy }: { copy: Copy }) {
           <div className="action-block">
             <div className="container">
               <Reveal className="section-heading centered action-heading">
-                <p className="eyebrow">Dentro l’app, pensata per voi</p>
-                <h2>Fiabella in azione.</h2>
-                <p>Quattro scorci reali per entrare nel ritmo delle storie.</p>
+                <p className="eyebrow">{copy.parents.eyebrow}</p>
+                <h2>{copy.parents.title}</h2>
+                <p>{copy.parents.text}</p>
               </Reveal>
               <PromoCarousel />
             </div>
@@ -206,12 +206,10 @@ export function HomePage({ copy }: { copy: Copy }) {
             <div className="scene-veil" aria-hidden="true" />
             <div className="container parents-layout">
               <Reveal className="parents-copy">
-                <p className="eyebrow">{copy.parents.eyebrow}</p>
-                <h2>{copy.parents.title}</h2>
-                <p>{copy.parents.text}</p>
+                <p>{copy.parents.items[0]}</p>
               </Reveal>
               <Reveal className="parent-list">
-                {copy.parents.items.map((item) => <p key={item}>{item}</p>)}
+                {copy.parents.items.slice(1).map((item) => <p key={item}>{item}</p>)}
               </Reveal>
               <Reveal className="stella-stage">
                 <div className="stella-ground">
