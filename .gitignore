@@ -1,6 +1,7 @@
 node_modules/
 .next/
 .next-*/
+dist/
 .next-dev.*.log
 fiabella-codex-assets-v1/
 *.tgz
