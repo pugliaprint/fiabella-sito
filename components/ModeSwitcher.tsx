@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 import { assets } from "@/data/assets";
 
 type ModeItem = { title: string; text: string };
@@ -10,19 +13,27 @@ const modes = [
 ] as const;
 
 export function ModeSwitcher({ items }: { items: ModeItem[] }) {
+  const [active, setActive] = useState(2);
+
   return (
     <div className="mode-grid" aria-label="Tre modi di vivere ogni storia">
       {items.map((item, index) => {
         const mode = modes[index];
         return (
-          <article className={`mode-card mode-${mode.key}`} key={item.title}>
+          <button
+            type="button"
+            className={`mode-card mode-${mode.key} ${active === index ? "is-active" : ""}`}
+            aria-pressed={active === index}
+            onClick={() => setActive(index)}
+            key={item.title}
+          >
             <div className="mode-icon">
               <Image src={mode.icon} alt="" fill sizes="96px" />
             </div>
             <p>{mode.label}</p>
             <h3>{item.title}</h3>
             <span>{item.text}</span>
-          </article>
+          </button>
         );
       })}
     </div>

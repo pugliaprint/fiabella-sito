@@ -32,11 +32,12 @@
     "**/*.ts",
     "**/*.tsx",
     ".next-cycle1/types/**/*.ts",
+    ".next-cycle2/types/**/*.ts",
     ".next-qa/types/**/*.ts",
     ".next-visual/types/**/*.ts",
     ".next/types/**/*.ts",
     "next-env.d.ts",
-    ".next-cycle2/types/**/*.ts"
+    "dist/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

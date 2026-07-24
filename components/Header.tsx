@@ -12,13 +12,14 @@ export function Header({ nav }: { nav: Record<string, string> }) {
   useEffect(() => {
     const update = () => {
       setScrolled(window.scrollY > 16);
+      const headerProbe = window.innerWidth <= 820 ? 80 : 96;
       const sections = Array.from(
         document.querySelectorAll<HTMLElement>("section[data-header-theme]"),
       );
       const section =
         sections.find((candidate) => {
           const bounds = candidate.getBoundingClientRect();
-          return bounds.top <= 40 && bounds.bottom > 40;
+          return bounds.top <= headerProbe && bounds.bottom > headerProbe;
         }) ?? sections[0];
 
       setDark(section?.dataset.headerTheme === "dark");
@@ -31,6 +32,15 @@ export function Header({ nav }: { nav: Record<string, string> }) {
       window.removeEventListener("resize", update);
     };
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
 
   const close = () => setOpen(false);
 

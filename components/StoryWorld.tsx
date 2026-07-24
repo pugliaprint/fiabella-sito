@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { classicStories, illustratedBooks, valueStories } from "@/data/stories";
 import { Character } from "./Character";
 import { assets } from "@/data/assets";
@@ -17,6 +17,13 @@ type StoryWorldProps = {
 export function StoryWorld({ classicLabel, booksLabel, freeLabel, valuesTitle, valuesText }: StoryWorldProps) {
   const [category, setCategory] = useState<"classic" | "book">("classic");
   const stories = category === "classic" ? classicStories : illustratedBooks;
+  const rail = useRef<HTMLDivElement>(null);
+
+  const moveRail = (direction: number) => {
+    const node = rail.current;
+    if (!node) return;
+    node.scrollBy({ left: direction * node.clientWidth * 0.78, behavior: "smooth" });
+  };
 
   return (
     <div className="story-world">
@@ -44,6 +51,7 @@ export function StoryWorld({ classicLabel, booksLabel, freeLabel, valuesTitle, v
       <div
         id="story-rail"
         className="story-rail"
+        ref={rail}
         role="tabpanel"
         aria-label={category === "classic" ? classicLabel : booksLabel}
         tabIndex={0}
@@ -62,6 +70,10 @@ export function StoryWorld({ classicLabel, booksLabel, freeLabel, valuesTitle, v
             <h3>{story.title}</h3>
           </article>
         ))}
+      </div>
+      <div className="story-actions" aria-label="Controlli del carosello delle storie">
+        <button type="button" onClick={() => moveRail(-1)} aria-label="Scorri le copertine indietro">←</button>
+        <button type="button" onClick={() => moveRail(1)} aria-label="Scorri le copertine avanti">→</button>
       </div>
 
       <div className="princess-stage" aria-label="Le sei principesse sul prato delle storie">

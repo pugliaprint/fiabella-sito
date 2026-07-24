@@ -61,17 +61,8 @@ export function HomePage({ copy }: { copy: Copy }) {
       <Header nav={copy.nav} />
       <main>
         <section className="hero scene scene-edge edge-meadow" id="hero" data-header-theme="dark">
-          <SceneBackdrop asset={assets.scenes.hero} priority className="hero-scene-desktop" />
-          <Image
-            className="scene-backdrop hero-scene-mobile"
-            src={assets.backgrounds.heroMobile}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            aria-hidden="true"
-          />
-          <span className="sr-only">Il castello di Fiabella al crepuscolo, con Guizzino e Nocciolina sul sentiero</span>
+          <SceneBackdrop asset={assets.scenes.hero} priority />
+          <span className="sr-only">Il castello di Fiabella al crepuscolo</span>
           <div className="scene-veil" aria-hidden="true" />
           <div className="container hero-grid">
             <Reveal className="hero-copy">
@@ -114,7 +105,9 @@ export function HomePage({ copy }: { copy: Copy }) {
           <div className="scene-veil" aria-hidden="true" />
           <div className="container voice-layout">
             <Reveal className="voice-visual">
-              <AssetFrame asset={assets.promos.recording} sizes="(max-width: 820px) 94vw, 740px" />
+              <div className="promo-panel">
+                <AssetFrame asset={assets.promos.recording} sizes="(max-width: 820px) 94vw, 720px" />
+              </div>
               <div className="voice-fiocco">
                 <Character name="fiocco" sizes="150px" />
               </div>
@@ -123,8 +116,10 @@ export function HomePage({ copy }: { copy: Copy }) {
               <p className="eyebrow">{copy.voice.eyebrow}</p>
               <h2>{copy.voice.title}</h2>
               <p className="lead-small">{copy.voice.text}</p>
-              <p className="feature-detail">{copy.voice.detail}</p>
-              <p className="privacy-note">{copy.voice.privacy}</p>
+              <ul className="voice-benefits">
+                <li>{copy.voice.detail}</li>
+                <li>{copy.voice.privacy}</li>
+              </ul>
             </Reveal>
           </div>
         </section>
@@ -158,6 +153,8 @@ export function HomePage({ copy }: { copy: Copy }) {
               <p>{copy.bedtime.text}</p>
             </Reveal>
             <Reveal className="bedtime-stage">
+              <span className="bedtime-moon" aria-hidden="true" />
+              <span className="bedtime-lantern" aria-hidden="true"><i /></span>
               <div className="bedtime-promo">
                 <AssetFrame asset={assets.promos.bedtime} sizes="(max-width: 820px) 94vw, 880px" />
               </div>
@@ -171,7 +168,7 @@ export function HomePage({ copy }: { copy: Copy }) {
         </section>
 
         <section className="languages scene scene-edge edge-gallery" id="lingue" data-header-theme="light">
-          <SceneBackdrop asset={assets.scenes.languages} />
+          <SceneBackdrop asset={assets.scenes.parents} />
           <div className="scene-veil" aria-hidden="true" />
           <div className="container languages-layout">
             <Reveal className="language-copy">
@@ -205,11 +202,10 @@ export function HomePage({ copy }: { copy: Copy }) {
             <SceneBackdrop asset={assets.scenes.parents} />
             <div className="scene-veil" aria-hidden="true" />
             <div className="container parents-layout">
-              <Reveal className="parents-copy">
-                <p>{copy.parents.items[0]}</p>
-              </Reveal>
               <Reveal className="parent-list">
-                {copy.parents.items.slice(1).map((item) => <p key={item}>{item}</p>)}
+                <ul>
+                  {copy.parents.items.map((item) => <li key={item}>{item}</li>)}
+                </ul>
               </Reveal>
               <Reveal className="stella-stage">
                 <div className="stella-ground">
@@ -224,7 +220,7 @@ export function HomePage({ copy }: { copy: Copy }) {
         <section className="final-cta scene" id="scarica" data-header-theme="dark">
           <SceneBackdrop asset={assets.scenes.final} />
           <div className="scene-veil" aria-hidden="true" />
-          <span className="sr-only">{copy.final.title} Guizzino, Nocciolina, Fiocco, Lina, Stella e le sei principesse davanti al castello di Fiabella sotto un cielo stellato</span>
+          <span className="sr-only">Guizzino, Nocciolina, Fiocco, Lina, Stella e le sei principesse davanti al castello di Fiabella sotto un cielo stellato</span>
           <div className="container final-inner">
             <Reveal className="final-copy">
               <p className="eyebrow">{copy.final.eyebrow}</p>
