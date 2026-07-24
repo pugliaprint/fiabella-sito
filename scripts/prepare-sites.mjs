@@ -1,11 +1,24 @@
-import { copyFile, mkdir, writeFile } from "node:fs/promises";
+import { copyFile, cp, mkdir, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const root = process.cwd();
 const dist = join(root, "dist");
+const client = join(dist, "client");
 
 await mkdir(join(dist, "server"), { recursive: true });
 await mkdir(join(dist, ".openai"), { recursive: true });
+await mkdir(client, { recursive: true });
+
+for (const entry of await readdir(dist, { withFileTypes: true })) {
+  if ([".openai", "client", "server"].includes(entry.name)) {
+    continue;
+  }
+
+  await cp(join(dist, entry.name), join(client, entry.name), {
+    recursive: entry.isDirectory(),
+    force: true,
+  });
+}
 
 await writeFile(
   join(dist, "server", "index.js"),
