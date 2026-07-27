@@ -2442,33 +2442,12 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
 
 /* --- Nessun piano sospeso: il terreno diventa orizzonte, non disco --- */
 
-/* Lingue: l'isola esce dal bordo e legge come collina all'orizzonte */
-.language-stage { height: 470px; }
-
-.language-ground {
-  right: -160px;
-  bottom: -168px;
-  left: -80px;
-  width: auto;
-  height: 360px;
-}
-
-.language-ground .ground-image,
 .princess-stage .ground-image {
   object-fit: cover;
   object-position: center 12%;
   -webkit-mask-image: radial-gradient(ellipse 92% 104% at 50% -6%, #000 38%, rgba(0, 0, 0, 0.42) 68%, transparent 88%);
   mask-image: radial-gradient(ellipse 92% 104% at 50% -6%, #000 38%, rgba(0, 0, 0, 0.42) 68%, transparent 88%);
 }
-
-.language-character {
-  right: 30px;
-  bottom: 52px;
-  width: 470px;
-  filter: drop-shadow(0 18px 16px rgba(72, 48, 104, 0.28));
-}
-
-.language-copy .lead-small { color: #4a4160; }
 
 /* Storie: le principesse poggiano sul bordo reale dello scaffale */
 .princess-stage {
@@ -2486,23 +2465,6 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
   bottom: 54px;
   width: 372px;
   filter: drop-shadow(0 16px 14px rgba(9, 14, 30, 0.5));
-}
-
-/* Genitori: Stella entra nella composizione, appoggiata alla grafica */
-.parent-stella-ground { display: none; }
-
-.parent-stella-stage {
-  right: 18px;
-  bottom: -34px;
-  width: 128px;
-  height: 118px;
-}
-
-.parent-stella-character {
-  right: 0;
-  bottom: 0;
-  width: 112px;
-  filter: drop-shadow(0 14px 12px rgba(54, 35, 82, 0.32));
 }
 
 /* --- 1. Hero: il tablet emerge dal paesaggio, meno rigidità a due colonne --- */
@@ -2609,78 +2571,127 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
 .parent-benefit { border-color: rgba(255, 224, 178, 0.18); }
 .parent-benefit p { color: rgba(248, 236, 224, 0.78); }
 
-/* 6b. Lingue: le quattro lingue leggibili tutte insieme */
-.languages { min-height: 780px; padding: 104px 0 0; }
+/* 6b. Lingue: selettore compatto + illustrazione protagonista */
+.languages { min-height: 660px; padding: 100px 0 96px; }
 
 .languages-layout {
-  display: block;
-  grid-template-columns: none;
-}
-
-.language-copy {
-  max-width: 760px;
-  margin-inline: auto;
-  text-align: center;
-}
-
-.language-copy .lead-small { margin-inline: auto; max-width: 620px; }
-
-.language-cards {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-  margin: 44px 0 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  align-items: center;
+  gap: 56px;
 }
 
-.language-card {
-  display: flex;
-  flex-direction: column;
+.language-picker { margin-top: 28px; }
+
+/* Due per riga: nella colonna al 42% quattro pillole starebbero 3+1 */
+.language-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
-  min-height: 172px;
-  padding: 24px 22px;
-  border: 1px solid rgba(255, 214, 140, 0.22);
-  border-radius: 26px 14px 24px 12px;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(255, 205, 130, 0.12), transparent 62%),
-    linear-gradient(160deg, rgba(255, 250, 240, 0.07), rgba(24, 17, 52, 0.34));
-  box-shadow: inset 0 1px 0 rgba(255, 236, 199, 0.14), 0 22px 48px rgba(10, 7, 32, 0.34);
-  animation: language-drift 7.5s ease-in-out infinite;
+  max-width: 420px;
 }
 
-.language-card-1 { margin-top: 18px; animation-delay: -1.9s; }
-.language-card-2 { margin-top: 8px; animation-delay: -3.7s; }
-.language-card-3 { margin-top: 26px; animation-delay: -5.4s; }
+.language-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 9px 17px 9px 9px;
+  border: 1px solid rgba(255, 224, 150, 0.26);
+  border-radius: 999px;
+  background: rgba(28, 20, 62, 0.42);
+  color: rgba(248, 242, 255, 0.88);
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform 200ms ease, border-color 200ms ease, background 200ms ease;
+}
 
-.language-card-name {
+.language-badge {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid rgba(255, 224, 150, 0.34);
+  border-radius: 50%;
+  background: rgba(255, 214, 140, 0.12);
   color: var(--gold);
   font-family: var(--heading);
-  font-size: 1.24rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
 }
 
-.language-card-phrase {
-  margin: 0;
-  color: rgba(249, 242, 255, 0.86);
-  font-size: 1.02rem;
-  line-height: 1.5;
+.language-option:hover {
+  border-color: rgba(255, 224, 150, 0.52);
+  transform: translateY(-2px);
 }
 
-/* La collina rientra nella luce notturna della sezione */
-.language-ground .ground-image {
-  filter: brightness(0.68) saturate(0.84) hue-rotate(-8deg);
+.language-option.is-active {
+  border-color: rgba(255, 219, 138, 0.8);
+  background: linear-gradient(140deg, rgba(104, 68, 199, 0.7), rgba(63, 40, 130, 0.6));
+  color: #fffaf0;
 }
 
-.language-stage {
+.language-option.is-active .language-badge {
+  background: var(--gold);
+  color: var(--night);
+}
+
+.language-phrase {
+  margin: 22px 0 0;
+  color: rgba(255, 250, 242, 0.94);
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: clamp(1.3rem, 1.9vw, 1.72rem);
+  font-style: italic;
+  line-height: 1.45;
+  animation: phrase-in 320ms ease-out;
+}
+
+/* Alone ambientale, non un riquadro */
+.parents-editorial-layout {
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  align-items: center;
+  gap: 56px;
+}
+
+.language-visual,
+.parents-editorial-visual {
+  position: relative;
+  isolation: isolate;
+  transform: none;
+}
+
+.language-visual::before,
+.parents-editorial-visual::before {
+  position: absolute;
+  z-index: -1;
+  inset: 6% 2%;
+  border-radius: 50%;
+  content: "";
+  filter: blur(38px);
+  pointer-events: none;
+}
+
+.language-visual::before {
+  background: radial-gradient(ellipse at 50% 50%, rgba(184, 156, 255, 0.22), rgba(255, 205, 130, 0.12) 52%, transparent 74%);
+}
+
+.parents-editorial-visual::before {
+  background: radial-gradient(ellipse at 50% 50%, rgba(245, 158, 11, 0.14), rgba(196, 160, 224, 0.1) 54%, transparent 76%);
+}
+
+.language-visual img,
+.parents-editorial-visual img {
+  display: block;
   width: 100%;
-  height: 320px;
-  margin-top: 0;
+  height: auto;
+  object-fit: contain;
 }
 
-.language-character { right: 50%; bottom: 62px; width: 420px; transform: translateX(50%); }
-.language-ground { right: -12%; bottom: -142px; left: -12%; width: auto; height: 380px; }
+/* drop-shadow e non box-shadow: il PNG è trasparente e un box-shadow
+   disegnerebbe un rettangolo dietro l'illustrazione. */
+.parents-editorial-visual img {
+  filter: drop-shadow(0 22px 40px rgba(0, 0, 0, 0.25));
+}
 
 /* 4b. Storie: le copertine galleggiano sulla notte, nessun contenitore */
 .story-rail {
@@ -2766,15 +2777,6 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
   box-shadow: 0 0 25px rgba(251, 191, 36, 0.22);
 }
 
-.language-card {
-  transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
-}
-
-.language-card:hover {
-  border-color: rgba(255, 224, 150, 0.52);
-  box-shadow: inset 0 1px 0 rgba(255, 236, 199, 0.2), 0 26px 56px rgba(8, 6, 30, 0.42), 0 0 25px rgba(251, 191, 36, 0.28);
-}
-
 /* 5b. Buonanotte: luce da comodino attorno al dispositivo.
    La grafica promo resta intera (08-asset-map): si fonde con
    un alone esterno, non con una maschera sui suoi bordi. */
@@ -2810,9 +2812,9 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
   background: linear-gradient(180deg, transparent 0%, rgba(48, 33, 62, 0.4) 36%, rgba(34, 24, 66, 0.82) 70%, #17133b 100%);
 }
 
-@keyframes language-drift {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-9px); }
+@keyframes phrase-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes firefly-glow {
@@ -3856,9 +3858,7 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
 
 /* --- Art direction v4: responsive delle sezioni riscritte --- */
 @media (max-width: 1024px) {
-  .language-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-  .language-card-1 { margin-top: 0; }
-  .language-card-3 { margin-top: 0; }
+  .languages-layout { gap: 34px; }
   .story-rail { perspective: 900px; }
 }
 
@@ -3870,12 +3870,18 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
       linear-gradient(180deg, rgba(24, 18, 58, 0.82) 0%, rgba(40, 28, 74, 0.56) 46%, rgba(28, 20, 58, 0.9) 100%);
   }
 
-  .languages { min-height: auto; padding: 76px 0 0; }
-  .languages-layout { display: block; min-height: 0; }
-  .language-copy { text-align: center; }
+  /* Testo, selettori e frase sopra; illustrazione a piena larghezza sotto */
+  .languages { min-height: auto; padding: 76px 0 72px; }
 
-  .language-cards { margin-top: 32px; }
-  .language-card { min-height: 0; padding: 20px 18px; }
+  .languages-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    gap: 30px;
+  }
+
+  .language-visual,
+  .parents-editorial-visual { width: 100%; }
 
   /* Su schermo stretto l'arco si appiattisce: niente carte storte */
   .story-card,
@@ -3894,11 +3900,8 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
 }
 
 @media (max-width: 560px) {
-  .language-cards { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .language-card,
-  .language-card-1,
-  .language-card-2,
-  .language-card-3 { margin-top: 0; }
+  .language-option { padding: 8px 14px 8px 8px; font-size: 0.94rem; }
+  .language-badge { width: 27px; height: 27px; font-size: 0.71rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

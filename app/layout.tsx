@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Lora } from "next/font/google";
 import { assets } from "@/data/assets";
 import "./globals.css";
 
@@ -9,6 +10,15 @@ const baloo = localFont({
     { path: "../public/fonts/Baloo2-800-latin-ext.woff2", weight: "800", style: "normal" },
   ],
   variable: "--font-baloo",
+  display: "swap",
+});
+
+// Solo per la voce narrativa (frase tradotta e citazioni brevi), mai globale.
+const lora = Lora({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400"],
+  style: ["italic"],
+  variable: "--font-lora",
   display: "swap",
 });
 
@@ -41,5 +51,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="it"><body className={baloo.variable}>{children}</body></html>;
+  return <html lang="it"><body className={`${baloo.variable} ${lora.variable}`}>{children}</body></html>;
 }

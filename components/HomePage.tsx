@@ -195,15 +195,17 @@ export function HomePage({ copy }: { copy: Copy }) {
               <p className="eyebrow">{copy.languages.eyebrow}</p>
               <h2>{copy.languages.title}</h2>
               <p className="lead-small">{copy.languages.text}</p>
-            </Reveal>
-            <Reveal>
               <LanguageStory labels={copy.languages.labels} phrases={copy.languages.phrases} />
             </Reveal>
-            <Reveal className="language-stage">
-              <div className="language-ground">
-                <Ground src={assets.grounds.meadow} sizes="560px" />
-              </div>
-              <div className="language-character"><Character name="gaiaLucyGioia" sizes="500px" /></div>
+            <Reveal className="language-visual">
+              <Image
+                src={assets.sections.languages.src}
+                alt=""
+                width={assets.sections.languages.width}
+                height={assets.sections.languages.height}
+                sizes="(max-width: 820px) 92vw, 640px"
+                loading="lazy"
+              />
             </Reveal>
           </div>
         </section>
@@ -229,15 +231,14 @@ export function HomePage({ copy }: { copy: Copy }) {
               </div>
             </Reveal>
             <Reveal className="parents-editorial-visual">
-              <div className="parent-main-promo">
-                <AssetFrame asset={assets.promos.stories} sizes="(max-width: 820px) 94vw, 680px" />
-              </div>
-              <div className="parent-stella-stage" aria-label="Stella sulla piattaforma magica">
-                <div className="parent-stella-ground">
-                  <Ground src={assets.grounds.twilight} sizes="230px" />
-                </div>
-                <div className="parent-stella-character"><Character name="stella" sizes="84px" /></div>
-              </div>
+              <Image
+                src={assets.sections.parents.src}
+                alt=""
+                width={assets.sections.parents.width}
+                height={assets.sections.parents.height}
+                sizes="(max-width: 820px) 92vw, 660px"
+                loading="lazy"
+              />
             </Reveal>
           </div>
         </section>

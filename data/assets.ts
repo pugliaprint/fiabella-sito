@@ -34,6 +34,20 @@ export const assets = {
     twilight: "/grounds/piattaforma_magica_al_tramonto.png",
     stage: "/grounds/palco_incantato_con_lanterne_e_fiori.png",
   },
+  sections: {
+    languages: {
+      src: "/sections/fiabella-lingue-bandiere.png",
+      width: 1536,
+      height: 1024,
+      label: "Gaia, Lucy e Gioia attorno a un libro luminoso, con i medaglioni delle quattro lingue",
+    },
+    parents: {
+      src: "/sections/fiabella-genitori-libro-magico.png",
+      width: 1536,
+      height: 1024,
+      label: "Un libro illustrato aperto con Stella e il racconto della buonanotte",
+    },
+  },
   modeIcons: {
     read: "/icons/icon-leggi.png",
     listen: "/icons/icon-ascolta.png",
