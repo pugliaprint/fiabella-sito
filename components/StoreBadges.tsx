@@ -7,11 +7,15 @@ const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.fiabel
 export function StoreBadges() {
   return (
     <div className="store-badges">
-      <a href={APP_STORE_URL} aria-label="Scarica Fiabella su App Store">
-        <Image src={assets.badges.appStore} alt="Scarica su App Store" width={168} height={50} />
+      <a className="store-badge" href={APP_STORE_URL} aria-label="Scarica Fiabella su App Store">
+        <span className="store-badge-visual store-badge-apple">
+          <Image src={assets.badges.appStore} alt="Scarica su App Store" width={120} height={40} />
+        </span>
       </a>
-      <a href={PLAY_STORE_URL} aria-label="Scarica Fiabella su Google Play">
-        <Image src={assets.badges.googlePlay} alt="Disponibile su Google Play" width={174} height={52} />
+      <a className="store-badge" href={PLAY_STORE_URL} aria-label="Scarica Fiabella su Google Play">
+        <span className="store-badge-visual store-badge-google">
+          <Image src={assets.badges.googlePlay} alt="Disponibile su Google Play" width={646} height={250} />
+        </span>
       </a>
     </div>
   );

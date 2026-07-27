@@ -78,10 +78,19 @@
     "eyebrow": "Dentro l'app, pensata per voi",
     "title": "Pensata per i più piccoli. Pensata per voi.",
     "text": "Un'interfaccia semplice per i bambini dai 3 ai 7 anni, pensata per essere gestita con fiducia dai genitori.",
-    "items": [
-      "Le registrazioni restano sul tuo dispositivo, non vengono mai caricate online.",
-      "Un controllo genitori protegge acquisti e abbonamento.",
-      "Funziona anche offline, perfetta per i viaggi in famiglia."
+    "benefits": [
+      {
+        "title": "Semplice per i più piccoli",
+        "text": "Un’interfaccia chiara, pensata per bambini dai 3 ai 7 anni."
+      },
+      {
+        "title": "La voce della famiglia",
+        "text": "Registra e riascolta le storie con la voce di una persona cara."
+      },
+      {
+        "title": "Un momento più sereno",
+        "text": "Lettura, ascolto e modalità buonanotte in un’esperienza calma e familiare."
+      }
     ]
   },
   "final": {

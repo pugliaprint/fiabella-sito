@@ -16,7 +16,7 @@ export function ModeSwitcher({ items }: { items: ModeItem[] }) {
   const [active, setActive] = useState(2);
 
   return (
-    <div className="mode-grid" aria-label="Tre modi di vivere ogni storia">
+    <div className="mode-grid" role="group" aria-label="Tre modi di vivere ogni storia">
       {items.map((item, index) => {
         const mode = modes[index];
         return (
@@ -31,8 +31,8 @@ export function ModeSwitcher({ items }: { items: ModeItem[] }) {
               <Image src={mode.icon} alt="" fill sizes="96px" />
             </div>
             <p>{mode.label}</p>
-            <h3>{item.title}</h3>
-            <span>{item.text}</span>
+            <span className="mode-title">{item.title}</span>
+            <span className="mode-description">{item.text}</span>
           </button>
         );
       })}

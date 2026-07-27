@@ -11,13 +11,13 @@ export type CharacterAsset = {
  * se cambiano): i componenti del sito non richiedono modifiche.
  */
 export const characters = {
-  guizzino: { src: "/characters/guizzino.png", width: 1122, height: 1402, label: "Guizzino" },
-  nocciolina: { src: "/characters/nocciolina.png", width: 1122, height: 1402, label: "Nocciolina" },
-  fiocco: { src: "/characters/fiocco.png", width: 1122, height: 1402, label: "Fiocco" },
-  lina: { src: "/characters/lina.png", width: 1122, height: 1402, label: "Lina" },
-  gaiaLucyGioia: { src: "/extracted/gaia-lucy-gioia.png", width: 1448, height: 1086, label: "Gaia, Lucy e Gioia" },
-  stella: { src: "/characters/stella.png", width: 1122, height: 1402, label: "Stella" },
-  princesses: { src: "/extracted/principesse-gruppo.png", width: 1672, height: 941, label: "Le principesse di Fiabella" },
+  guizzino: { src: "/characters/guizzino.png", width: 1024, height: 1536, label: "Guizzino" },
+  nocciolina: { src: "/characters/nocciolina.png", width: 1024, height: 1536, label: "Nocciolina" },
+  fiocco: { src: "/characters/fiocco.png", width: 1024, height: 1536, label: "Fiocco" },
+  lina: { src: "/characters/lina.png", width: 1024, height: 1536, label: "Lina" },
+  gaiaLucyGioia: { src: "/characters/gaia-lucy-gioia.png", width: 1536, height: 1024, label: "Gaia, Lucy e Gioia" },
+  stella: { src: "/characters/stella.png", width: 1024, height: 1536, label: "Stella" },
+  princesses: { src: "/characters/principesse-gruppo.png", width: 1536, height: 1024, label: "Le principesse di Fiabella" },
 } as const satisfies Record<string, CharacterAsset>;
 
 export type CharacterName = keyof typeof characters;

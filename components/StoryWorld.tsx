@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { type KeyboardEvent, useRef, useState } from "react";
 import { classicStories, illustratedBooks, valueStories } from "@/data/stories";
 import { Character } from "./Character";
 import { assets } from "@/data/assets";
@@ -18,6 +18,32 @@ export function StoryWorld({ classicLabel, booksLabel, freeLabel, valuesTitle, v
   const [category, setCategory] = useState<"classic" | "book">("classic");
   const stories = category === "classic" ? classicStories : illustratedBooks;
   const rail = useRef<HTMLDivElement>(null);
+  const categories = ["classic", "book"] as const;
+
+  const selectCategory = (next: "classic" | "book") => {
+    setCategory(next);
+    requestAnimationFrame(() => document.getElementById(`story-tab-${next}`)?.focus());
+  };
+
+  const handleTabKeys = (event: KeyboardEvent<HTMLButtonElement>, current: "classic" | "book") => {
+    const currentIndex = categories.indexOf(current);
+    let next: "classic" | "book" | undefined;
+
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      next = categories[(currentIndex + 1) % categories.length];
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      next = categories[(currentIndex - 1 + categories.length) % categories.length];
+    } else if (event.key === "Home") {
+      next = categories[0];
+    } else if (event.key === "End") {
+      next = categories[categories.length - 1];
+    }
+
+    if (next) {
+      event.preventDefault();
+      selectCategory(next);
+    }
+  };
 
   const moveRail = (direction: number) => {
     const node = rail.current;
@@ -29,20 +55,26 @@ export function StoryWorld({ classicLabel, booksLabel, freeLabel, valuesTitle, v
     <div className="story-world">
       <div className="story-tabs" role="tablist" aria-label="Scegli la raccolta">
         <button
+          id="story-tab-classic"
           type="button"
           role="tab"
           aria-selected={category === "classic"}
           aria-controls="story-rail"
+          tabIndex={category === "classic" ? 0 : -1}
           onClick={() => setCategory("classic")}
+          onKeyDown={(event) => handleTabKeys(event, "classic")}
         >
           {classicLabel}
         </button>
         <button
+          id="story-tab-book"
           type="button"
           role="tab"
           aria-selected={category === "book"}
           aria-controls="story-rail"
+          tabIndex={category === "book" ? 0 : -1}
           onClick={() => setCategory("book")}
+          onKeyDown={(event) => handleTabKeys(event, "book")}
         >
           {booksLabel}
         </button>
@@ -53,6 +85,7 @@ export function StoryWorld({ classicLabel, booksLabel, freeLabel, valuesTitle, v
         className="story-rail"
         ref={rail}
         role="tabpanel"
+        aria-labelledby={`story-tab-${category}`}
         aria-label={category === "classic" ? classicLabel : booksLabel}
         tabIndex={0}
       >
