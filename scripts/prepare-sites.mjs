@@ -1,4 +1,4 @@
-import { copyFile, cp, mkdir, readdir, writeFile } from "node:fs/promises";
+import { copyFile, cp, mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const root = process.cwd();
@@ -18,6 +18,25 @@ for (const entry of await readdir(dist, { withFileTypes: true })) {
     recursive: entry.isDirectory(),
     force: true,
   });
+}
+
+const unusedDeploymentAssets = [
+  "references",
+  "extracted",
+  "scenes/la_magia_di_fiabella_sta_arrivando.png",
+  "scenes/la_magia_della_voce_e_della_storia.png",
+  "scenes/fiabella_un_mondo_di_storie_magiche.png",
+  "scenes/magia_della_buonanotte_con_fiabella.png",
+  "scenes/un_avventura_fiabesca_tra_fiori_e_castelli.png",
+  "backgrounds/hero-regno-fiabella.webp",
+  "backgrounds/hero-regno-fiabella-mobile.webp",
+  "backgrounds/app-showcase.webp",
+  "screenshots/promo-quattro-lingue.webp",
+  "brand/fiabella-icon-512.png",
+];
+
+for (const asset of unusedDeploymentAssets) {
+  await rm(join(client, asset), { recursive: true, force: true });
 }
 
 await writeFile(
@@ -53,3 +72,9 @@ await copyFile(
   join(root, ".openai", "hosting.json"),
   join(dist, ".openai", "hosting.json"),
 );
+
+for (const entry of await readdir(dist, { withFileTypes: true })) {
+  if (![".openai", "client", "server"].includes(entry.name)) {
+    await rm(join(dist, entry.name), { recursive: true, force: true });
+  }
+}
