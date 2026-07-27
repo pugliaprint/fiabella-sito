@@ -103,7 +103,7 @@ export function HomePage({ copy }: { copy: Copy }) {
           <a className="scroll-cue" href="#come-funziona" aria-label="Scopri come funziona Fiabella"><span /></a>
         </section>
 
-        <section className="modes scene scene-edge edge-page" id="come-funziona" data-header-theme="light">
+        <section className="modes scene scene-edge edge-page" id="come-funziona" data-header-theme="dark">
           <SceneBackdrop asset={assets.scenes.modes} />
           <div className="scene-veil" aria-hidden="true" />
           <div className="container">
@@ -145,7 +145,7 @@ export function HomePage({ copy }: { copy: Copy }) {
           </div>
         </section>
 
-        <section className="stories scene scene-edge edge-dusk" id="storie" data-header-theme="light">
+        <section className="stories scene scene-edge edge-dusk" id="storie" data-header-theme="dark">
           <div className="container">
             <Reveal className="section-heading centered">
               <p className="eyebrow">{copy.library.eyebrow}</p>
@@ -195,6 +195,8 @@ export function HomePage({ copy }: { copy: Copy }) {
               <p className="eyebrow">{copy.languages.eyebrow}</p>
               <h2>{copy.languages.title}</h2>
               <p className="lead-small">{copy.languages.text}</p>
+            </Reveal>
+            <Reveal>
               <LanguageStory labels={copy.languages.labels} phrases={copy.languages.phrases} />
             </Reveal>
             <Reveal className="language-stage">
