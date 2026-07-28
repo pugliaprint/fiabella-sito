@@ -18,16 +18,25 @@
     "intro": "Cada historia se puede vivir como prefiráis, noche tras noche.",
     "items": [
       {
-        "title": "Leed juntos",
-        "text": "Pasad las páginas ilustradas a vuestro ritmo, sin prisa."
+        "tabLabel": "Leed juntos",
+        "eyebrow": "Vuestro momento",
+        "title": "Leed a vuestro ritmo.",
+        "text": "Pasad las páginas ilustradas juntos, deteniéndoos donde queráis y convirtiendo cada cuento en un momento para compartir.",
+        "benefits": ["Sin prisa", "Una página cada vez"]
       },
       {
-        "title": "Escuchad",
-        "text": "Volved a escuchar las voces que habéis grabado, tantas veces como queráis."
+        "tabLabel": "Escuchad",
+        "eyebrow": "Una voz familiar",
+        "title": "Las voces que amáis, cuando queráis.",
+        "text": "Volved a escuchar las grabaciones y dejad que una voz familiar acompañe de nuevo la historia.",
+        "benefits": ["La voz de mamá o papá", "Cuando queráis"]
       },
       {
-        "title": "Graba tu voz",
-        "text": "Tu voz, página tras página: la historia se convierte en un recuerdo que permanece."
+        "tabLabel": "Graba tu voz",
+        "eyebrow": "Una voz que permanece",
+        "title": "Tu voz se convierte en parte de la historia.",
+        "text": "Graba cada página mientras cuentas. Fiabella guarda la grabación en el dispositivo para poder volver a escucharla juntos.",
+        "benefits": ["Graba página a página", "Repítela cuando quieras"]
       }
     ],
     "shortLabels": {
@@ -130,6 +139,9 @@
     "storyPrev": "Desplazar portadas hacia atrás",
     "storyNext": "Desplazar portadas hacia adelante",
     "princessStage": "Las seis princesas en el prado de los cuentos",
-    "storyCoverAlt": "Portada del cuento"
+    "storyCoverAlt": "Portada del cuento",
+    "valuesActionsGroup": "Controles del carrusel de valores",
+    "valuesPrev": "Desplazar valores hacia atrás",
+    "valuesNext": "Desplazar valores hacia adelante"
   }
 }

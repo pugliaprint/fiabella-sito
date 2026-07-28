@@ -18,16 +18,25 @@
     "intro": "Ogni storia si può vivere come preferite, sera dopo sera.",
     "items": [
       {
-        "title": "Leggi insieme",
-        "text": "Sfogliate le pagine illustrate a ritmo vostro, senza fretta."
+        "tabLabel": "Leggi insieme",
+        "eyebrow": "Il vostro momento",
+        "title": "Leggete al vostro ritmo.",
+        "text": "Sfogliate le pagine illustrate insieme, fermandovi dove volete e trasformando ogni storia in un momento da condividere.",
+        "benefits": ["Senza fretta", "Una pagina alla volta"]
       },
       {
-        "title": "Ascolta",
-        "text": "Riascoltate le voci che avete registrato, ogni volta che volete."
+        "tabLabel": "Ascolta",
+        "eyebrow": "Una voce familiare",
+        "title": "Le voci che amate, ogni volta che volete.",
+        "text": "Riascoltate le registrazioni e lasciate che una voce familiare accompagni ancora una volta la storia.",
+        "benefits": ["La voce di mamma o papà", "Ogni volta che volete"]
       },
       {
-        "title": "Registra la tua voce",
-        "text": "La tua voce, pagina dopo pagina: la storia diventa un ricordo che resta."
+        "tabLabel": "Registra la tua voce",
+        "eyebrow": "Una voce che resta",
+        "title": "La tua voce diventa parte della storia.",
+        "text": "Registra ogni pagina mentre racconti. Fiabella conserverà la registrazione sul dispositivo per poterla riascoltare insieme.",
+        "benefits": ["Registra pagina per pagina", "Puoi rifarla quando vuoi"]
       }
     ],
     "shortLabels": {
@@ -130,6 +139,9 @@
     "storyPrev": "Scorri le copertine indietro",
     "storyNext": "Scorri le copertine avanti",
     "princessStage": "Le sei principesse sul prato delle storie",
-    "storyCoverAlt": "Copertina della fiaba"
+    "storyCoverAlt": "Copertina della fiaba",
+    "valuesActionsGroup": "Controlli del carosello dei valori",
+    "valuesPrev": "Scorri i valori indietro",
+    "valuesNext": "Scorri i valori avanti"
   }
 }

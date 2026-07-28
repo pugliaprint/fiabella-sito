@@ -18,16 +18,25 @@
     "intro": "Every story can be enjoyed the way you like, night after night.",
     "items": [
       {
-        "title": "Read together",
-        "text": "Turn the illustrated pages at your own pace, with no rush."
+        "tabLabel": "Read together",
+        "eyebrow": "Your moment",
+        "title": "Read at your own pace.",
+        "text": "Turn the illustrated pages together, pausing wherever you like and turning every story into a moment to share.",
+        "benefits": ["No rush", "One page at a time"]
       },
       {
-        "title": "Listen",
-        "text": "Play back the voices you recorded, as many times as you like."
+        "tabLabel": "Listen",
+        "eyebrow": "A familiar voice",
+        "title": "The voices you love, whenever you want.",
+        "text": "Play back the recordings and let a familiar voice accompany the story once again.",
+        "benefits": ["Mom's or dad's voice", "Whenever you like"]
       },
       {
-        "title": "Record your voice",
-        "text": "Your voice, page after page: the story becomes a memory that stays."
+        "tabLabel": "Record your voice",
+        "eyebrow": "A voice that stays",
+        "title": "Your voice becomes part of the story.",
+        "text": "Record each page as you tell it. Fiabella keeps the recording on your device so you can listen to it together again.",
+        "benefits": ["Record page by page", "Redo it anytime"]
       }
     ],
     "shortLabels": {
@@ -130,6 +139,9 @@
     "storyPrev": "Scroll covers back",
     "storyNext": "Scroll covers forward",
     "princessStage": "The six princesses on the meadow of stories",
-    "storyCoverAlt": "Cover of the tale"
+    "storyCoverAlt": "Cover of the tale",
+    "valuesActionsGroup": "Values carousel controls",
+    "valuesPrev": "Scroll values back",
+    "valuesNext": "Scroll values forward"
   }
 }

@@ -1,7 +1,5 @@
 import Image from "next/image";
 import { assets, type Asset } from "@/data/assets";
-import { AssetFrame } from "./AssetFrame";
-import { Character } from "./Character";
 import { Header } from "./Header";
 import { LanguageStory } from "./LanguageStory";
 import { ModeSwitcher } from "./ModeSwitcher";
@@ -50,27 +48,6 @@ function Atmosphere({ variant }: { variant: "stars" | "fireflies" | "mixed" }) {
   );
 }
 
-function Ground({
-  src,
-  className = "",
-  sizes = "760px",
-}: {
-  src: string;
-  className?: string;
-  sizes?: string;
-}) {
-  return <Image className={`ground-image ${className}`} src={src} alt="" fill sizes={sizes} aria-hidden="true" />;
-}
-
-function TabletPreview() {
-  return (
-    <div className="tablet-preview">
-      <span className="tablet-camera" aria-hidden="true" />
-      <AssetFrame asset={assets.app.home} priority sizes="(max-width: 820px) 88vw, 620px" />
-    </div>
-  );
-}
-
 export function HomePage({ copy, locale }: { copy: Copy; locale: string }) {
   return (
     <>
@@ -98,12 +75,15 @@ export function HomePage({ copy, locale }: { copy: Copy; locale: string }) {
             </Reveal>
 
             <Reveal className="hero-stage">
-              <div className="hero-ground">
-                <Ground src={assets.grounds.meadow} sizes="760px" />
-              </div>
-              <TabletPreview />
-              <div className="hero-character hero-guizzino"><Character name="guizzino" priority sizes="150px" /></div>
-              <div className="hero-character hero-nocciolina"><Character name="nocciolina" priority sizes="155px" /></div>
+              <Image
+                className="hero-visual"
+                src={assets.sections.heroVisual.src}
+                alt=""
+                width={assets.sections.heroVisual.width}
+                height={assets.sections.heroVisual.height}
+                priority
+                sizes="(max-width: 820px) 92vw, 760px"
+              />
             </Reveal>
           </div>
           <a className="scroll-cue" href="#come-funziona" aria-label={copy.a11y.scrollCue}><span /></a>
@@ -119,7 +99,7 @@ export function HomePage({ copy, locale }: { copy: Copy; locale: string }) {
               <p>{copy.modes.intro}</p>
             </Reveal>
             <Reveal>
-              <ModeSwitcher items={copy.modes.items} shortLabels={copy.modes.shortLabels} groupLabel={copy.a11y.modeGroup} />
+              <ModeSwitcher items={copy.modes.items} groupLabel={copy.a11y.modeGroup} />
             </Reveal>
             <a className="section-link" href="#voce">{copy.modes.link} <span aria-hidden="true">↓</span></a>
           </div>

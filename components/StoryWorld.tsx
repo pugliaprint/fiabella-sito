@@ -20,6 +20,9 @@ type StoryWorldProps = {
     storyNext: string;
     princessStage: string;
     storyCoverAlt: string;
+    valuesActionsGroup: string;
+    valuesPrev: string;
+    valuesNext: string;
   };
 };
 
@@ -35,6 +38,7 @@ export function StoryWorld({
   const [category, setCategory] = useState<"classic" | "book">("classic");
   const stories = category === "classic" ? classicStories : illustratedBooks;
   const rail = useRef<HTMLDivElement>(null);
+  const valuesRail = useRef<HTMLDivElement>(null);
   const categories = ["classic", "book"] as const;
 
   const selectCategory = (next: "classic" | "book") => {
@@ -66,6 +70,15 @@ export function StoryWorld({
     const node = rail.current;
     if (!node) return;
     node.scrollBy({ left: direction * node.clientWidth * 0.78, behavior: "smooth" });
+  };
+
+  const moveValuesRail = (direction: number) => {
+    const node = valuesRail.current;
+    if (!node) return;
+    const card = node.querySelector<HTMLElement>(".value-story");
+    const gap = parseFloat(getComputedStyle(node).columnGap || "0") || 0;
+    const step = card ? card.getBoundingClientRect().width + gap : node.clientWidth * 0.33;
+    node.scrollBy({ left: direction * step, behavior: "smooth" });
   };
 
   return (
@@ -137,23 +150,39 @@ export function StoryWorld({
           <h2 id="values-title">{valuesTitle}</h2>
           <p>{valuesText}</p>
         </div>
-        <div className="values-grid">
-          {valueStories.map((item) => (
-            <article className="value-story" key={item.value}>
-              <div className="value-cover">
-                <Image
-                  src={item.cover}
-                  alt={`${a11y.storyCoverAlt} ${item.story}`}
-                  fill
-                  sizes="96px"
-                />
-              </div>
-              <div>
+        <div className="values-rail" aria-label={a11y.valuesActionsGroup}>
+          <div className="values-grid" ref={valuesRail} tabIndex={0}>
+            {valueStories.map((item) => (
+              <article className="value-story" key={item.value}>
+                <div className="value-cover">
+                  <Image
+                    src={item.cover}
+                    alt={`${a11y.storyCoverAlt} ${item.story}`}
+                    fill
+                    sizes="(max-width: 620px) 82vw, (max-width: 820px) 44vw, 280px"
+                  />
+                </div>
                 <h3>{item.value}</h3>
                 <p>{item.story}</p>
-              </div>
-            </article>
-          ))}
+              </article>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="values-nav values-nav-prev"
+            onClick={() => moveValuesRail(-1)}
+            aria-label={a11y.valuesPrev}
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            className="values-nav values-nav-next"
+            onClick={() => moveValuesRail(1)}
+            aria-label={a11y.valuesNext}
+          >
+            →
+          </button>
         </div>
       </section>
     </div>

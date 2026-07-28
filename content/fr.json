@@ -18,16 +18,25 @@
     "intro": "Chaque histoire se vit comme vous préférez, soir après soir.",
     "items": [
       {
-        "title": "Lire ensemble",
-        "text": "Tournez les pages illustrées à votre rythme, sans vous presser."
+        "tabLabel": "Lire ensemble",
+        "eyebrow": "Votre moment",
+        "title": "Lisez à votre rythme.",
+        "text": "Tournez les pages illustrées ensemble, en vous arrêtant où vous voulez, pour transformer chaque histoire en un moment à partager.",
+        "benefits": ["Sans vous presser", "Une page à la fois"]
       },
       {
-        "title": "Écouter",
-        "text": "Réécoutez les voix que vous avez enregistrées, autant de fois que vous voulez."
+        "tabLabel": "Écouter",
+        "eyebrow": "Une voix familière",
+        "title": "Les voix que vous aimez, quand vous voulez.",
+        "text": "Réécoutez les enregistrements et laissez une voix familière accompagner à nouveau l'histoire.",
+        "benefits": ["La voix de maman ou papa", "Quand vous voulez"]
       },
       {
-        "title": "Enregistrer votre voix",
-        "text": "Votre voix, page après page : l'histoire devient un souvenir qui reste."
+        "tabLabel": "Enregistrer votre voix",
+        "eyebrow": "Une voix qui reste",
+        "title": "Votre voix devient partie de l'histoire.",
+        "text": "Enregistrez chaque page pendant que vous racontez. Fiabella conserve l'enregistrement sur l'appareil pour pouvoir le réécouter ensemble.",
+        "benefits": ["Enregistrez page par page", "Recommencez quand vous voulez"]
       }
     ],
     "shortLabels": {
@@ -130,6 +139,9 @@
     "storyPrev": "Faire défiler les couvertures en arrière",
     "storyNext": "Faire défiler les couvertures en avant",
     "princessStage": "Les six princesses sur la prairie des histoires",
-    "storyCoverAlt": "Couverture du conte"
+    "storyCoverAlt": "Couverture du conte",
+    "valuesActionsGroup": "Contrôles du carrousel des valeurs",
+    "valuesPrev": "Faire défiler les valeurs en arrière",
+    "valuesNext": "Faire défiler les valeurs en avant"
   }
 }

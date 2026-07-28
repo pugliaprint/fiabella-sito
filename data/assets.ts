@@ -35,6 +35,12 @@ export const assets = {
     stage: "/grounds/palco_incantato_con_lanterne_e_fiori.png",
   },
   sections: {
+    heroVisual: {
+      src: "/sections/hero-fiabella-tablet-magico.png",
+      width: 1536,
+      height: 1024,
+      label: "Il tablet di Fiabella tra Guizzino e Nocciolina, sotto la luna e un albero incantato",
+    },
     voice: {
       src: "/sections/fiabella-voce-che-conoscono.png",
       width: 1536,
@@ -70,6 +76,26 @@ export const assets = {
     read: "/icons/icon-leggi.png",
     listen: "/icons/icon-ascolta.png",
     record: "/icons/icon-registra.png",
+  },
+  modeVisuals: {
+    read: {
+      src: "/sections/leggi-insieme-fiabella.png",
+      width: 1536,
+      height: 1024,
+      label: "Genitore e bambino sfogliano insieme le pagine illustrate di una fiaba",
+    },
+    record: {
+      src: "/sections/registra-la-tua-voce-fiabella.png",
+      width: 1536,
+      height: 1024,
+      label: "Un genitore registra la propria voce per raccontare una fiaba di Fiabella",
+    },
+    listen: {
+      src: "/sections/ascolta-fiabella.png",
+      width: 1536,
+      height: 1024,
+      label: "Un bambino ascolta la voce registrata di un genitore raccontare una fiaba",
+    },
   },
   app: {
     home: {
