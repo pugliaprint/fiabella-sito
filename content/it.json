@@ -30,6 +30,11 @@
         "text": "La tua voce, pagina dopo pagina: la storia diventa un ricordo che resta."
       }
     ],
+    "shortLabels": {
+      "read": "Leggi",
+      "listen": "Ascolta",
+      "record": "Registra"
+    },
     "link": "Scopri la registrazione vocale"
   },
   "voice": {
@@ -103,5 +108,28 @@
     "privacy": "Privacy",
     "contact": "Contatti",
     "copyright": "© 2026 Fiabella. Tutti i diritti riservati."
+  },
+  "a11y": {
+    "backToTop": "Fiabella, torna all'inizio",
+    "openMenu": "Apri menu",
+    "closeMenu": "Chiudi menu",
+    "mainNav": "Navigazione principale",
+    "footerNav": "Link nel piè di pagina",
+    "languageSwitcherLabel": "Cambia lingua",
+    "heroCaption": "Il castello di Fiabella al crepuscolo",
+    "scrollCue": "Scopri come funziona Fiabella",
+    "finalCaption": "Guizzino, Nocciolina, Fiocco, Lina, Stella e le sei principesse davanti al castello di Fiabella sotto un cielo stellato",
+    "appStoreLabel": "Scarica Fiabella su App Store",
+    "appStoreAlt": "Scarica su App Store",
+    "playStoreLabel": "Presto disponibile su Google Play",
+    "playStoreSoon": "Prossimamente",
+    "modeGroup": "Tre modi di vivere ogni storia",
+    "languageGroup": "Scegli la lingua della frase",
+    "storyTabsGroup": "Scegli la raccolta",
+    "storyActionsGroup": "Controlli del carosello delle storie",
+    "storyPrev": "Scorri le copertine indietro",
+    "storyNext": "Scorri le copertine avanti",
+    "princessStage": "Le sei principesse sul prato delle storie",
+    "storyCoverAlt": "Copertina della fiaba"
   }
 }

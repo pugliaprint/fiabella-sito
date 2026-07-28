@@ -1,1 +1,135 @@
-{"status":"El contenido se añadirá tras aprobar el diseño italiano."}
+{
+  "nav": {
+    "stories": "Los cuentos",
+    "features": "Cómo funciona",
+    "parents": "Para padres",
+    "download": "Descargar la app"
+  },
+  "hero": {
+    "eyebrow": "Bienvenidos al Reino de Fiabella",
+    "title": "Cada noche, una nueva magia.",
+    "subtitle": "Cuentos clásicos y libros ilustrados para leer, escuchar y narrar con tu propia voz. Cada noche, juntos.",
+    "age": "Pensada para niños de 3 a 7 años",
+    "microcopy": "Gratis para descargar · algunos cuentos siempre gratuitos · 3 días de prueba en la suscripción"
+  },
+  "modes": {
+    "eyebrow": "Un pequeño ritual solo vuestro",
+    "title": "Un pequeño ritual, tres formas de vivirlo.",
+    "intro": "Cada historia se puede vivir como prefiráis, noche tras noche.",
+    "items": [
+      {
+        "title": "Leed juntos",
+        "text": "Pasad las páginas ilustradas a vuestro ritmo, sin prisa."
+      },
+      {
+        "title": "Escuchad",
+        "text": "Volved a escuchar las voces que habéis grabado, tantas veces como queráis."
+      },
+      {
+        "title": "Graba tu voz",
+        "text": "Tu voz, página tras página: la historia se convierte en un recuerdo que permanece."
+      }
+    ],
+    "shortLabels": {
+      "read": "Leer",
+      "listen": "Escuchar",
+      "record": "Grabar"
+    },
+    "link": "Descubre la grabación de voz"
+  },
+  "voice": {
+    "eyebrow": "Una presencia, incluso cuando estás lejos",
+    "title": "La voz que conocen. La historia que amarán.",
+    "text": "Graba tu voz mientras cuentas la historia, página tras página. Tu hijo podrá volver a escucharla cada noche, incluso cuando no estés.",
+    "detail": "Sin límites, sin prisa: puedes borrar y rehacer cada grabación cuando quieras.",
+    "privacy": "Tus grabaciones se quedan solo en tu dispositivo. Nunca se suben a internet."
+  },
+  "library": {
+    "eyebrow": "El prado de los cuentos",
+    "title": "Cuentos clásicos y libros ilustrados originales.",
+    "text": "Los cuentos que conoces de siempre, y nuevas historias originales creadas para Fiabella. Cada página, una moraleja por descubrir juntos.",
+    "classic": "Cuentos clásicos",
+    "books": "Libros ilustrados originales",
+    "free": "Gratis"
+  },
+  "values": {
+    "eyebrow": "Crecer a través de los cuentos",
+    "title": "Pequeñas historias, grandes valores.",
+    "text": "Cada cuento esconde una moraleja real. Una ocasión para hablar de ella juntos, tras la última página."
+  },
+  "bedtime": {
+    "eyebrow": "La habitación se llena de estrellas",
+    "title": "Cuando llega la noche, Fiabella se apaga poco a poco.",
+    "text": "El Modo Buenas Noches oscurece la pantalla manteniendo solo la voz que tu hijo conoce. Un ritual que se apaga con dulzura, no de golpe."
+  },
+  "languages": {
+    "eyebrow": "Un reino, cuatro idiomas",
+    "title": "Los cuentos viajan lejos.",
+    "text": "Italiano, inglés, francés y español: la misma magia, en cuatro idiomas distintos.",
+    "labels": {
+      "it": "Italiano",
+      "en": "English",
+      "fr": "Français",
+      "es": "Español"
+    },
+    "phrases": {
+      "it": "C'era una volta, in un regno non molto lontano…",
+      "en": "Once upon a time, in a kingdom not so far away…",
+      "fr": "Il était une fois, dans un royaume pas si lointain…",
+      "es": "Érase una vez, en un reino no muy lejano…"
+    }
+  },
+  "parents": {
+    "eyebrow": "Dentro de la app, pensada para vosotros",
+    "title": "Pensada para los más pequeños. Pensada para vosotros.",
+    "text": "Una interfaz sencilla para niños de 3 a 7 años, pensada para ser gestionada con confianza por los padres.",
+    "benefits": [
+      {
+        "title": "Sencilla para los más pequeños",
+        "text": "Una interfaz clara, pensada para niños de 3 a 7 años."
+      },
+      {
+        "title": "La voz de la familia",
+        "text": "Graba y vuelve a escuchar los cuentos con la voz de una persona querida."
+      },
+      {
+        "title": "Un momento más sereno",
+        "text": "Lectura, escucha y modo buenas noches en una experiencia tranquila y familiar."
+      }
+    ]
+  },
+  "final": {
+    "eyebrow": "El castillo sigue iluminado",
+    "title": "La próxima historia está por comenzar.",
+    "text": "Lleva el Reino de Fiabella a vuestra rutina de buenas noches.",
+    "closing": "Cada noche, una nueva magia."
+  },
+  "footer": {
+    "privacy": "Privacidad",
+    "contact": "Contacto",
+    "copyright": "© 2026 Fiabella. Todos los derechos reservados."
+  },
+  "a11y": {
+    "backToTop": "Fiabella, volver al inicio",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "mainNav": "Navegación principal",
+    "footerNav": "Enlaces del pie de página",
+    "languageSwitcherLabel": "Cambiar idioma",
+    "heroCaption": "El castillo de Fiabella al atardecer",
+    "scrollCue": "Descubre cómo funciona Fiabella",
+    "finalCaption": "Guizzino, Nocciolina, Fiocco, Lina, Stella y las seis princesas frente al castillo de Fiabella bajo un cielo estrellado",
+    "appStoreLabel": "Descargar Fiabella en el App Store",
+    "appStoreAlt": "Descargar en el App Store",
+    "playStoreLabel": "Próximamente en Google Play",
+    "playStoreSoon": "Próximamente",
+    "modeGroup": "Tres formas de vivir cada cuento",
+    "languageGroup": "Elige el idioma de la frase",
+    "storyTabsGroup": "Elige la colección",
+    "storyActionsGroup": "Controles del carrusel de cuentos",
+    "storyPrev": "Desplazar portadas hacia atrás",
+    "storyNext": "Desplazar portadas hacia adelante",
+    "princessStage": "Las seis princesas en el prado de los cuentos",
+    "storyCoverAlt": "Portada del cuento"
+  }
+}

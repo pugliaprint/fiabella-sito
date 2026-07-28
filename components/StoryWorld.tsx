@@ -10,11 +10,28 @@ type StoryWorldProps = {
   classicLabel: string;
   booksLabel: string;
   freeLabel: string;
+  valuesEyebrow: string;
   valuesTitle: string;
   valuesText: string;
+  a11y: {
+    storyTabsGroup: string;
+    storyActionsGroup: string;
+    storyPrev: string;
+    storyNext: string;
+    princessStage: string;
+    storyCoverAlt: string;
+  };
 };
 
-export function StoryWorld({ classicLabel, booksLabel, freeLabel, valuesTitle, valuesText }: StoryWorldProps) {
+export function StoryWorld({
+  classicLabel,
+  booksLabel,
+  freeLabel,
+  valuesEyebrow,
+  valuesTitle,
+  valuesText,
+  a11y,
+}: StoryWorldProps) {
   const [category, setCategory] = useState<"classic" | "book">("classic");
   const stories = category === "classic" ? classicStories : illustratedBooks;
   const rail = useRef<HTMLDivElement>(null);
@@ -53,7 +70,7 @@ export function StoryWorld({ classicLabel, booksLabel, freeLabel, valuesTitle, v
 
   return (
     <div className="story-world">
-      <div className="story-tabs" role="tablist" aria-label="Scegli la raccolta">
+      <div className="story-tabs" role="tablist" aria-label={a11y.storyTabsGroup}>
         <button
           id="story-tab-classic"
           type="button"
@@ -94,7 +111,7 @@ export function StoryWorld({ classicLabel, booksLabel, freeLabel, valuesTitle, v
             <div className="story-cover">
               <Image
                 src={story.cover}
-                alt={`Copertina della fiaba ${story.title}`}
+                alt={`${a11y.storyCoverAlt} ${story.title}`}
                 fill
                 sizes="(max-width: 620px) 140px, 220px"
               />
@@ -104,19 +121,19 @@ export function StoryWorld({ classicLabel, booksLabel, freeLabel, valuesTitle, v
           </article>
         ))}
       </div>
-      <div className="story-actions" aria-label="Controlli del carosello delle storie">
-        <button type="button" onClick={() => moveRail(-1)} aria-label="Scorri le copertine indietro">←</button>
-        <button type="button" onClick={() => moveRail(1)} aria-label="Scorri le copertine avanti">→</button>
+      <div className="story-actions" aria-label={a11y.storyActionsGroup}>
+        <button type="button" onClick={() => moveRail(-1)} aria-label={a11y.storyPrev}>←</button>
+        <button type="button" onClick={() => moveRail(1)} aria-label={a11y.storyNext}>→</button>
       </div>
 
-      <div className="princess-stage" aria-label="Le sei principesse sul prato delle storie">
+      <div className="princess-stage" aria-label={a11y.princessStage}>
         <Image className="ground-image ground-meadow" src={assets.grounds.meadow} alt="" fill sizes="420px" />
         <div className="princess-character"><Character name="princesses" sizes="360px" /></div>
       </div>
 
       <section className="values-block" aria-labelledby="values-title">
         <div className="values-copy">
-          <p className="eyebrow">Crescere attraverso le storie</p>
+          <p className="eyebrow">{valuesEyebrow}</p>
           <h2 id="values-title">{valuesTitle}</h2>
           <p>{valuesText}</p>
         </div>
@@ -126,7 +143,7 @@ export function StoryWorld({ classicLabel, booksLabel, freeLabel, valuesTitle, v
               <div className="value-cover">
                 <Image
                   src={item.cover}
-                  alt={`Copertina della fiaba ${item.story}`}
+                  alt={`${a11y.storyCoverAlt} ${item.story}`}
                   fill
                   sizes="96px"
                 />

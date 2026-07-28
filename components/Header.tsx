@@ -3,8 +3,27 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { assets } from "@/data/assets";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
-export function Header({ nav }: { nav: Record<string, string> }) {
+type HeaderA11y = {
+  backToTop: string;
+  openMenu: string;
+  closeMenu: string;
+  mainNav: string;
+  languageSwitcherLabel: string;
+};
+
+export function Header({
+  nav,
+  locale,
+  languageLabels,
+  a11y,
+}: {
+  nav: Record<string, string>;
+  locale: string;
+  languageLabels: Record<string, string>;
+  a11y: HeaderA11y;
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [dark, setDark] = useState(true);
@@ -47,7 +66,7 @@ export function Header({ nav }: { nav: Record<string, string> }) {
   return (
     <header className={`site-header ${scrolled ? "is-scrolled" : ""} ${dark ? "is-dark" : "is-light"}`}>
       <div className="nav-shell">
-        <a href="#hero" className="brand" aria-label="Fiabella, torna all'inizio" onClick={close}>
+        <a href="#hero" className="brand" aria-label={a11y.backToTop} onClick={close}>
           <Image src={assets.brand.appIcon.src} alt="" width={46} height={46} priority />
           <span>Fiabella</span>
         </a>
@@ -56,18 +75,18 @@ export function Header({ nav }: { nav: Record<string, string> }) {
           className="menu-toggle"
           aria-expanded={open}
           aria-controls="main-nav"
-          aria-label={open ? "Chiudi menu" : "Apri menu"}
+          aria-label={open ? a11y.closeMenu : a11y.openMenu}
           onClick={() => setOpen((current) => !current)}
         >
           <i />
           <i />
           <i />
         </button>
-        <nav id="main-nav" className={open ? "open" : ""} aria-label="Navigazione principale">
+        <nav id="main-nav" className={open ? "open" : ""} aria-label={a11y.mainNav}>
           <a href="#storie" onClick={close}>{nav.stories}</a>
           <a href="#come-funziona" onClick={close}>{nav.features}</a>
           <a href="#genitori" onClick={close}>{nav.parents}</a>
-          <span className="language-pill" aria-label="Lingua corrente: italiano">IT</span>
+          <LanguageSwitcher locale={locale} labels={languageLabels} switcherLabel={a11y.languageSwitcherLabel} />
           <a className="button small" href="#scarica" onClick={close}>{nav.download}</a>
         </nav>
       </div>

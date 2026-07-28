@@ -12,28 +12,38 @@ const APP_STORE_COUNTRY_BY_LOCALE: Record<string, string> = {
 
 type StoreBadgesProps = {
   locale?: string;
+  appStoreLabel: string;
+  appStoreAlt: string;
+  playStoreLabel: string;
+  playStoreSoon: string;
 };
 
-export function StoreBadges({ locale = "it" }: StoreBadgesProps) {
+export function StoreBadges({
+  locale = "it",
+  appStoreLabel,
+  appStoreAlt,
+  playStoreLabel,
+  playStoreSoon,
+}: StoreBadgesProps) {
   const country = APP_STORE_COUNTRY_BY_LOCALE[locale] ?? "it";
   const appStoreUrl = `https://apps.apple.com/${country}/app/id${APP_STORE_ID}`;
 
   return (
     <div className="store-badges">
-      <a className="store-badge" href={appStoreUrl} aria-label="Scarica Fiabella su App Store">
+      <a className="store-badge" href={appStoreUrl} aria-label={appStoreLabel}>
         <span className="store-badge-visual store-badge-apple">
-          <Image src={assets.badges.appStore} alt="Scarica su App Store" width={120} height={40} />
+          <Image src={assets.badges.appStore} alt={appStoreAlt} width={120} height={40} />
         </span>
       </a>
       <span
         className="store-badge store-badge-disabled"
         aria-disabled="true"
-        aria-label="Presto disponibile su Google Play"
+        aria-label={playStoreLabel}
       >
         <span className="store-badge-visual store-badge-google">
-          <Image src={assets.badges.googlePlay} alt="Presto disponibile su Google Play" width={646} height={250} />
+          <Image src={assets.badges.googlePlay} alt={playStoreLabel} width={646} height={250} />
         </span>
-        <span className="store-badge-soon">Prossimamente</span>
+        <span className="store-badge-soon">{playStoreSoon}</span>
       </span>
     </div>
   );

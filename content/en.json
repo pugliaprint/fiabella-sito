@@ -1,1 +1,135 @@
-{"status":"Homepage content will be added after approval of the Italian design."}
+{
+  "nav": {
+    "stories": "Stories",
+    "features": "How it works",
+    "parents": "For parents",
+    "download": "Get the app"
+  },
+  "hero": {
+    "eyebrow": "Welcome to the Kingdom of Fiabella",
+    "title": "Every night, a new bit of magic.",
+    "subtitle": "Classic fairy tales and illustrated books to read, listen to, and narrate in your own voice. Every night, together.",
+    "age": "Designed for children aged 3 to 7",
+    "microcopy": "Free to download · some tales always free · 3-day trial on the subscription"
+  },
+  "modes": {
+    "eyebrow": "A little ritual, all your own",
+    "title": "One little ritual, three ways to live it.",
+    "intro": "Every story can be enjoyed the way you like, night after night.",
+    "items": [
+      {
+        "title": "Read together",
+        "text": "Turn the illustrated pages at your own pace, with no rush."
+      },
+      {
+        "title": "Listen",
+        "text": "Play back the voices you recorded, as many times as you like."
+      },
+      {
+        "title": "Record your voice",
+        "text": "Your voice, page after page: the story becomes a memory that stays."
+      }
+    ],
+    "shortLabels": {
+      "read": "Read",
+      "listen": "Listen",
+      "record": "Record"
+    },
+    "link": "Discover voice recording"
+  },
+  "voice": {
+    "eyebrow": "A presence, even when you're far away",
+    "title": "The voice they know. The story they'll love.",
+    "text": "Record your voice as you tell the story, page after page. Your child can listen to it again every night, even when you're not there.",
+    "detail": "No limits, no rush: you can delete and redo any recording whenever you want.",
+    "privacy": "Your recordings stay only on your device. They are never uploaded online."
+  },
+  "library": {
+    "eyebrow": "The meadow of stories",
+    "title": "Classic fairy tales and original illustrated books.",
+    "text": "The tales you've always known, and new original stories created for Fiabella. Every page, a lesson to discover together.",
+    "classic": "Classic tales",
+    "books": "Original illustrated books",
+    "free": "Free"
+  },
+  "values": {
+    "eyebrow": "Growing up through stories",
+    "title": "Small stories, big values.",
+    "text": "Every tale holds a real lesson. A chance to talk about it together, after the last page."
+  },
+  "bedtime": {
+    "eyebrow": "The bedroom fills with stars",
+    "title": "When night falls, Fiabella dims slowly.",
+    "text": "Bedtime Mode darkens the screen while keeping only the voice your child knows. A ritual that fades away gently, not all at once."
+  },
+  "languages": {
+    "eyebrow": "One kingdom, four languages",
+    "title": "Stories travel far.",
+    "text": "Italian, English, French and Spanish: the same magic, in four different languages.",
+    "labels": {
+      "it": "Italiano",
+      "en": "English",
+      "fr": "Français",
+      "es": "Español"
+    },
+    "phrases": {
+      "it": "C'era una volta, in un regno non molto lontano…",
+      "en": "Once upon a time, in a kingdom not so far away…",
+      "fr": "Il était une fois, dans un royaume pas si lointain…",
+      "es": "Érase una vez, en un reino no muy lejano…"
+    }
+  },
+  "parents": {
+    "eyebrow": "Inside the app, designed for you",
+    "title": "Designed for little ones. Designed for you.",
+    "text": "A simple interface for children aged 3 to 7, designed to be managed with confidence by parents.",
+    "benefits": [
+      {
+        "title": "Simple for little ones",
+        "text": "A clear interface, designed for children aged 3 to 7."
+      },
+      {
+        "title": "The voice of the family",
+        "text": "Record and replay stories in the voice of someone they love."
+      },
+      {
+        "title": "A calmer moment",
+        "text": "Reading, listening and bedtime mode in one calm, familiar experience."
+      }
+    ]
+  },
+  "final": {
+    "eyebrow": "The castle is still lit",
+    "title": "The next story is about to begin.",
+    "text": "Bring the Kingdom of Fiabella into your bedtime routine.",
+    "closing": "Every night, a new bit of magic."
+  },
+  "footer": {
+    "privacy": "Privacy",
+    "contact": "Contact",
+    "copyright": "© 2026 Fiabella. All rights reserved."
+  },
+  "a11y": {
+    "backToTop": "Fiabella, back to top",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainNav": "Main navigation",
+    "footerNav": "Footer links",
+    "languageSwitcherLabel": "Change language",
+    "heroCaption": "Fiabella's castle at dusk",
+    "scrollCue": "Discover how Fiabella works",
+    "finalCaption": "Guizzino, Nocciolina, Fiocco, Lina, Stella and the six princesses in front of Fiabella's castle under a starry sky",
+    "appStoreLabel": "Download Fiabella on the App Store",
+    "appStoreAlt": "Download on the App Store",
+    "playStoreLabel": "Coming soon on Google Play",
+    "playStoreSoon": "Coming soon",
+    "modeGroup": "Three ways to enjoy every story",
+    "languageGroup": "Choose the phrase's language",
+    "storyTabsGroup": "Choose the collection",
+    "storyActionsGroup": "Story carousel controls",
+    "storyPrev": "Scroll covers back",
+    "storyNext": "Scroll covers forward",
+    "princessStage": "The six princesses on the meadow of stories",
+    "storyCoverAlt": "Cover of the tale"
+  }
+}

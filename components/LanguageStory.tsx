@@ -11,16 +11,20 @@ const badges: Record<string, string> = { it: "IT", en: "EN", fr: "FR", es: "ES" 
 export function LanguageStory({
   labels,
   phrases,
+  groupLabel,
+  activeLocale = "it",
 }: {
   labels: Record<string, string>;
   phrases: Record<string, string>;
+  groupLabel: string;
+  activeLocale?: string;
 }) {
   const keys = order.filter((key) => key in labels && key in phrases);
-  const [lang, setLang] = useState<string>(keys[0] ?? "it");
+  const [lang, setLang] = useState<string>(keys.includes(activeLocale as (typeof keys)[number]) ? activeLocale : (keys[0] ?? "it"));
 
   return (
     <div className="language-picker">
-      <div className="language-options" role="group" aria-label="Scegli la lingua della frase">
+      <div className="language-options" role="group" aria-label={groupLabel}>
         {keys.map((key) => (
           <button
             key={key}

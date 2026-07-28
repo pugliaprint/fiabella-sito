@@ -71,14 +71,14 @@ function TabletPreview() {
   );
 }
 
-export function HomePage({ copy }: { copy: Copy }) {
+export function HomePage({ copy, locale }: { copy: Copy; locale: string }) {
   return (
     <>
-      <Header nav={copy.nav} />
+      <Header nav={copy.nav} locale={locale} languageLabels={copy.languages.labels} a11y={copy.a11y} />
       <main>
         <section className="hero scene scene-edge edge-meadow" id="hero" data-header-theme="dark">
           <SceneBackdrop asset={assets.scenes.hero} priority parallax />
-          <span className="sr-only">Il castello di Fiabella al crepuscolo</span>
+          <span className="sr-only">{copy.a11y.heroCaption}</span>
           <div className="scene-veil" aria-hidden="true" />
           <Atmosphere variant="mixed" />
           <div className="container hero-grid">
@@ -87,7 +87,13 @@ export function HomePage({ copy }: { copy: Copy }) {
               <h1>{copy.hero.title}</h1>
               <p className="lead">{copy.hero.subtitle}</p>
               <p className="age-note">{copy.hero.age}</p>
-              <StoreBadges />
+              <StoreBadges
+                locale={locale}
+                appStoreLabel={copy.a11y.appStoreLabel}
+                appStoreAlt={copy.a11y.appStoreAlt}
+                playStoreLabel={copy.a11y.playStoreLabel}
+                playStoreSoon={copy.a11y.playStoreSoon}
+              />
               <p className="store-microcopy">{copy.hero.microcopy}</p>
             </Reveal>
 
@@ -100,7 +106,7 @@ export function HomePage({ copy }: { copy: Copy }) {
               <div className="hero-character hero-nocciolina"><Character name="nocciolina" priority sizes="155px" /></div>
             </Reveal>
           </div>
-          <a className="scroll-cue" href="#come-funziona" aria-label="Scopri come funziona Fiabella"><span /></a>
+          <a className="scroll-cue" href="#come-funziona" aria-label={copy.a11y.scrollCue}><span /></a>
         </section>
 
         <section className="modes scene scene-edge edge-page" id="come-funziona" data-header-theme="dark">
@@ -112,7 +118,9 @@ export function HomePage({ copy }: { copy: Copy }) {
               <h2>{copy.modes.title}</h2>
               <p>{copy.modes.intro}</p>
             </Reveal>
-            <Reveal><ModeSwitcher items={copy.modes.items} /></Reveal>
+            <Reveal>
+              <ModeSwitcher items={copy.modes.items} shortLabels={copy.modes.shortLabels} groupLabel={copy.a11y.modeGroup} />
+            </Reveal>
             <a className="section-link" href="#voce">{copy.modes.link} <span aria-hidden="true">↓</span></a>
           </div>
         </section>
@@ -156,8 +164,10 @@ export function HomePage({ copy }: { copy: Copy }) {
                 classicLabel={copy.library.classic}
                 booksLabel={copy.library.books}
                 freeLabel={copy.library.free}
+                valuesEyebrow={copy.values.eyebrow}
                 valuesTitle={copy.values.title}
                 valuesText={copy.values.text}
+                a11y={copy.a11y}
               />
             </Reveal>
           </div>
@@ -194,7 +204,12 @@ export function HomePage({ copy }: { copy: Copy }) {
               <p className="eyebrow">{copy.languages.eyebrow}</p>
               <h2>{copy.languages.title}</h2>
               <p className="lead-small">{copy.languages.text}</p>
-              <LanguageStory labels={copy.languages.labels} phrases={copy.languages.phrases} />
+              <LanguageStory
+                labels={copy.languages.labels}
+                phrases={copy.languages.phrases}
+                groupLabel={copy.a11y.languageGroup}
+                activeLocale={locale}
+              />
             </Reveal>
             <Reveal className="language-visual">
               <Image
@@ -246,13 +261,19 @@ export function HomePage({ copy }: { copy: Copy }) {
           <SceneBackdrop asset={assets.scenes.final} parallax />
           <div className="scene-veil" aria-hidden="true" />
           <Atmosphere variant="stars" />
-          <span className="sr-only">Guizzino, Nocciolina, Fiocco, Lina, Stella e le sei principesse davanti al castello di Fiabella sotto un cielo stellato</span>
+          <span className="sr-only">{copy.a11y.finalCaption}</span>
           <div className="container final-inner">
             <Reveal className="final-copy">
               <p className="eyebrow">{copy.final.eyebrow}</p>
               <h2>{copy.final.title}</h2>
               <p>{copy.final.text}</p>
-              <StoreBadges />
+              <StoreBadges
+                locale={locale}
+                appStoreLabel={copy.a11y.appStoreLabel}
+                appStoreAlt={copy.a11y.appStoreAlt}
+                playStoreLabel={copy.a11y.playStoreLabel}
+                playStoreSoon={copy.a11y.playStoreSoon}
+              />
               <strong>{copy.final.closing}</strong>
             </Reveal>
             <Reveal className="final-stage">
@@ -275,13 +296,11 @@ export function HomePage({ copy }: { copy: Copy }) {
             <Image src={assets.brand.appIcon.src} alt="" width={42} height={42} />
             <span>Fiabella</span>
           </div>
-          <div className="footer-meta">
-            <p>{copy.footer.copyright}</p>
-            <p className="footer-powered">
-              Powered by <a href="https://pugliaprint.com">pugliaprint</a>
-            </p>
-          </div>
-          <nav aria-label="Link nel piè di pagina">
+          <p className="footer-meta">
+            {copy.footer.copyright} · Powered by{" "}
+            <a className="footer-powered" href="https://pugliaprint.com">pugliaprint</a>
+          </p>
+          <nav aria-label={copy.a11y.footerNav}>
             <a href="https://fiabella.vercel.app/privacy.html">{copy.footer.privacy}</a>
             <a href="mailto:pugliaprint@gmail.com">{copy.footer.contact}</a>
           </nav>
