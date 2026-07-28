@@ -239,9 +239,7 @@ h3 {
   object-fit: contain !important;
 }
 
-.hero-character .character-asset img,
-.voice-fiocco .character-asset img,
-.final-character .character-asset img {
+.hero-character .character-asset img {
   filter: drop-shadow(0 5px 4px rgba(18, 13, 48, 0.12));
 }
 
@@ -538,8 +536,7 @@ h3 {
   aspect-ratio: 2172 / 724;
 }
 
-.hero-ground .ground-image,
-.final-ground .ground-image {
+.hero-ground .ground-image {
   filter: none;
 }
 
@@ -754,25 +751,6 @@ h3 {
   overflow: visible;
 }
 
-.voice-visual > .asset-image {
-  filter: drop-shadow(0 30px 56px rgba(10, 6, 32, 0.34));
-}
-
-.promo-panel {
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  border-radius: 30px 14px;
-  box-shadow: 0 30px 56px rgba(10, 6, 32, 0.34);
-}
-
-.voice-fiocco {
-  position: absolute;
-  z-index: 3;
-  right: -32px;
-  bottom: -10px;
-  width: 164px;
-}
-
 .voice-copy {
   position: relative;
   z-index: 4;
@@ -871,7 +849,7 @@ h3 {
   overflow-x: auto;
   overscroll-behavior-inline: contain;
   scrollbar-color: var(--purple) rgba(255, 255, 255, 0.52);
-  scroll-padding-inline: 42px;
+  scroll-padding-inline: 20px;
   scroll-snap-type: x mandatory;
 }
 
@@ -1016,15 +994,18 @@ h3 {
 }
 
 .value-story h3 {
-  margin-bottom: 3px;
-  font-size: 1.18rem;
+  margin-bottom: 5px;
+  font-size: 1.22rem;
 }
 
+/* 16px pieni: sopra la soglia dei 15px su desktop e mobile.
+   La leggibilita cresce con interlinea e contrasto, non con il corpo:
+   ingrandirlo peggiorerebbe gli a capo nella colonna stretta. */
 .value-story p {
   margin-bottom: 0;
   color: var(--muted);
   font-size: 1rem;
-  line-height: 1.33;
+  line-height: 1.45;
 }
 
 /* Bedtime */
@@ -1059,50 +1040,22 @@ h3 {
   color: rgba(255, 255, 255, 0.86);
 }
 
+/* Scena unica: tablet, Guizzino, Lina, coperta e lanterna sono dentro
+   l'asset, quindi niente pannello, niente pedana e nessun personaggio
+   ripetuto sopra l'illustrazione. */
 .bedtime-stage {
   position: relative;
-  width: 1000px;
-  height: 490px;
-  margin: -4px auto 0;
+  isolation: isolate;
+  width: min(900px, 100%);
+  margin: 4px auto 0;
+  overflow: visible;
 }
 
-.bedtime-promo {
-  position: absolute;
-  z-index: 3;
-  top: 38px;
-  left: 100px;
-  width: 800px;
-  filter: drop-shadow(0 18px 34px rgba(3, 4, 26, 0.3));
-}
-
-.bedtime-promo .asset-image {
-  overflow: hidden;
-  border: 1px solid rgba(255, 217, 120, 0.35);
-  border-radius: 28px 12px;
-}
-
-.bedtime-ground {
-  position: absolute;
-  z-index: 2;
-  right: 0;
-  bottom: -6px;
-  left: 0;
-  height: 300px;
-}
-
-.bedtime-character {
-  position: absolute;
-  z-index: 5;
-  bottom: 42px;
-  width: 128px;
-}
-
-.bedtime-guizzino {
-  left: -30px;
-}
-
-.bedtime-lina {
-  right: -30px;
+.bedtime-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
 /* Languages */
@@ -1515,8 +1468,12 @@ h3 {
     radial-gradient(circle at 50% 20%, rgba(56, 33, 114, 0.04), rgba(9, 7, 35, 0.32));
 }
 
+/* flow-root: i margini di copy e stage restano dentro il contenitore,
+   cosi la sezione cresce esattamente quanto la scena e il bordo
+   inferiore del tableau chiude sul footer invece di restare sospeso.
+   Nessun min-height: serviva alla vecchia pedana in posizione assoluta. */
 .final-inner {
-  min-height: 730px;
+  display: flow-root;
 }
 
 .final-copy {
@@ -1553,69 +1510,28 @@ h3 {
   font-size: 1.42rem;
 }
 
+/* Un solo tableau: i personaggi e il sentiero sono dentro l'asset,
+   quindi niente pedana, niente offset individuali, nessuna seconda
+   copia dei personaggi. Ancorato in basso: la base della scena poggia
+   sul paesaggio e il castello resta leggibile sopra. */
+/* In flusso sotto testo e badge: la sezione cresce con la scena, cosi
+   la base del tableau chiude sul paesaggio invece di restare sospesa.
+   Il margine negativo recupera solo la fascia trasparente in cima
+   all'asset (il primo 19,6%), non i personaggi. */
 .final-stage {
-  position: absolute;
+  position: relative;
   z-index: 4;
-  right: 30px;
-  bottom: 0;
-  left: 30px;
-  height: 420px;
+  width: min(1000px, 100%);
+  margin: -70px auto 0;
   overflow: visible;
 }
 
-.final-ground {
-  position: absolute;
-  z-index: 2;
-  right: 0;
-  bottom: -22px;
-  left: 0;
-  height: 360px;
-}
-
-.final-cast {
-  position: absolute;
-  z-index: 4;
-  right: 40px;
-  bottom: 68px;
-  left: 40px;
-  height: 282px;
-  overflow: visible;
-}
-
-.final-character {
-  position: absolute;
-  bottom: 0;
-}
-
-.final-guizzino {
-  left: 0;
-  width: 124px;
-}
-
-.final-nocciolina {
-  left: 12.5%;
-  width: 128px;
-}
-
-.final-fiocco {
-  left: 25.8%;
-  width: 142px;
-}
-
-.final-lina {
-  left: 40.2%;
-  width: 114px;
-}
-
-.final-stella {
-  left: 51.8%;
-  width: 110px;
-}
-
-.final-princesses {
-  right: 0;
-  bottom: -3px;
-  width: 360px;
+.final-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 32px rgba(0, 0, 0, 0.22));
 }
 
 /* Footer */
@@ -1899,55 +1815,13 @@ footer {
     linear-gradient(90deg, rgba(35, 18, 62, 0.54), rgba(44, 23, 78, 0.44) 54%, rgba(24, 13, 55, 0.92) 82%);
 }
 
+/* Il visual e una sola illustrazione: tablet, microfono e Fiocco sono
+   gia dentro l'asset, quindi niente pannello, niente Fiocco separato,
+   niente indicatore di registrazione sovrapposto. */
 .voice-layout {
-  grid-template-columns: 65% 35%;
-  gap: 52px;
+  grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+  gap: 56px;
 }
-
-.voice-visual {
-  transform: translateX(-32px);
-}
-
-.promo-panel {
-  border: 0;
-  border-radius: 52px 24px 46px 20px;
-  box-shadow: 0 36px 86px rgba(9, 4, 30, 0.42), 0 0 60px rgba(244, 181, 231, 0.1);
-}
-
-.voice-fiocco {
-  right: -52px;
-  bottom: -46px;
-  width: 224px;
-  filter: drop-shadow(0 24px 22px rgba(10, 5, 31, 0.34));
-}
-
-.voice-signal {
-  position: absolute;
-  z-index: 4;
-  right: 104px;
-  bottom: 50px;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  height: 42px;
-  padding: 8px 13px;
-  border: 1px solid rgba(255, 236, 179, 0.38);
-  border-radius: 999px;
-  background: rgba(37, 20, 70, 0.54);
-  box-shadow: 0 0 24px rgba(255, 217, 120, 0.16);
-  backdrop-filter: blur(8px);
-}
-
-.voice-signal i {
-  width: 3px;
-  height: 9px;
-  border-radius: 9px;
-  background: var(--gold);
-  animation: voice-pulse 2.8s ease-in-out infinite;
-}
-
-.voice-signal i:nth-child(2n) { animation-delay: -0.45s; }
-.voice-signal i:nth-child(3n) { animation-delay: -0.9s; }
 
 .voice-benefits li {
   border-color: rgba(255, 255, 255, 0.14);
@@ -2065,7 +1939,7 @@ footer {
 }
 
 .values-copy > p:last-child,
-.value-story p { color: rgba(242, 239, 222, 0.72); }
+.value-story p { color: rgba(245, 242, 228, 0.88); }
 
 .values-grid { gap: 6px 20px; }
 .value-story { border-color: rgba(255, 237, 190, 0.14); }
@@ -2083,54 +1957,6 @@ footer {
     radial-gradient(ellipse at 50% 58%, rgba(255, 202, 117, 0.13), transparent 30%),
     linear-gradient(180deg, rgba(7, 8, 37, 0.82), rgba(12, 14, 51, 0.42) 43%, rgba(6, 8, 34, 0.9));
 }
-
-.bedtime-stage {
-  height: 540px;
-  margin-top: 10px;
-}
-
-.bedtime-stage::before {
-  position: absolute;
-  z-index: 1;
-  top: 38px;
-  right: 80px;
-  left: 80px;
-  height: 320px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(255, 197, 116, 0.22), rgba(131, 105, 202, 0.08) 46%, transparent 72%);
-  content: "";
-  filter: blur(18px);
-}
-
-.bedtime-promo {
-  top: 48px;
-  left: 70px;
-  width: 860px;
-  filter: drop-shadow(0 34px 64px rgba(2, 3, 23, 0.5));
-}
-
-.bedtime-promo .asset-image {
-  border: 0;
-  border-radius: 48px 24px 42px 20px;
-  box-shadow: 0 0 54px rgba(255, 194, 112, 0.12);
-}
-
-.bedtime-ground {
-  right: -70px;
-  bottom: -26px;
-  left: -70px;
-  height: 330px;
-  filter: drop-shadow(0 24px 30px rgba(2, 4, 24, 0.42));
-}
-
-.bedtime-character {
-  bottom: 28px;
-  width: 148px;
-  filter: drop-shadow(0 18px 14px rgba(2, 4, 24, 0.36));
-}
-
-.bedtime-guizzino { left: -24px; }
-.bedtime-lina { right: -24px; }
 
 .languages {
   min-height: 590px;
@@ -2222,28 +2048,6 @@ footer {
   text-shadow: 0 3px 22px rgba(5, 4, 25, 0.44);
 }
 
-.final-stage {
-  right: -20px;
-  left: -20px;
-  height: 500px;
-}
-
-.final-ground {
-  right: -40px;
-  bottom: -36px;
-  left: -40px;
-  height: 420px;
-  filter: drop-shadow(0 28px 34px rgba(3, 3, 22, 0.48));
-}
-
-.final-cast { right: 64px; bottom: 84px; left: 64px; height: 330px; }
-.final-character { filter: drop-shadow(0 20px 18px rgba(4, 3, 25, 0.35)); }
-.final-guizzino { left: 2%; bottom: 6px; width: 142px; }
-.final-nocciolina { left: 16%; bottom: -2px; width: 148px; }
-.final-fiocco { z-index: 3; left: 40%; bottom: 8px; width: 184px; }
-.final-lina { left: 31%; bottom: 2px; width: 130px; }
-.final-stella { left: 57%; bottom: -2px; width: 126px; }
-.final-princesses { z-index: 2; right: 1%; bottom: 28px; width: 410px; }
 
 /* ===========================================================
    Art direction v3 — viaggio continuo nel Regno di Fiabella
@@ -2502,12 +2306,6 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
 .mode-card { padding: 32px 26px 28px 152px; }
 
 /* --- 8. CTA finale: primo e secondo piano, nessuna fila rigida --- */
-.final-guizzino { z-index: 2; left: 3%; bottom: 14px; width: 134px; }
-.final-nocciolina { z-index: 3; left: 16%; bottom: -2px; width: 150px; }
-.final-lina { z-index: 3; left: 29%; bottom: 10px; width: 122px; }
-.final-fiocco { z-index: 4; left: 39%; bottom: -6px; width: 192px; }
-.final-stella { z-index: 5; left: 54%; bottom: 4px; width: 112px; }
-.final-princesses { z-index: 2; right: -2%; bottom: 32px; width: 386px; }
 
 /* --- Ritmo verticale: meno vuoti in coda alle sezioni --- */
 .voice { padding: 124px 0 92px; }
@@ -2637,10 +2435,10 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
 }
 
 .language-phrase {
-  margin: 22px 0 0;
-  color: rgba(255, 250, 242, 0.94);
+  margin: 38px 0 0;
+  color: #fffdf5;
   font-family: var(--font-lora), Georgia, serif;
-  font-size: clamp(1.3rem, 1.9vw, 1.72rem);
+  font-size: clamp(1.44rem, 2.05vw, 1.88rem);
   font-style: italic;
   line-height: 1.45;
   animation: phrase-in 320ms ease-out;
@@ -2653,13 +2451,16 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
   gap: 56px;
 }
 
+.voice-visual,
 .language-visual,
 .parents-editorial-visual {
   position: relative;
   isolation: isolate;
+  overflow: visible;
   transform: none;
 }
 
+.voice-visual::before,
 .language-visual::before,
 .parents-editorial-visual::before {
   position: absolute;
@@ -2671,6 +2472,12 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
   pointer-events: none;
 }
 
+/* L'asset porta gia la sua luce: qui serve solo un velo che lo appoggi
+   sul giardino, non un secondo bagliore. */
+.voice-visual::before {
+  background: radial-gradient(ellipse at 50% 54%, rgba(196, 160, 236, 0.16), rgba(255, 205, 130, 0.08) 54%, transparent 76%);
+}
+
 .language-visual::before {
   background: radial-gradient(ellipse at 50% 50%, rgba(184, 156, 255, 0.22), rgba(255, 205, 130, 0.12) 52%, transparent 74%);
 }
@@ -2679,6 +2486,7 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
   background: radial-gradient(ellipse at 50% 50%, rgba(245, 158, 11, 0.14), rgba(196, 160, 224, 0.1) 54%, transparent 76%);
 }
 
+.voice-visual img,
 .language-visual img,
 .parents-editorial-visual img {
   display: block;
@@ -2688,16 +2496,25 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
 }
 
 /* drop-shadow e non box-shadow: il PNG è trasparente e un box-shadow
-   disegnerebbe un rettangolo dietro l'illustrazione. */
+   disegnerebbe un rettangolo dietro l'illustrazione.
+   Il PNG ha ~7% di margine trasparente per lato: la scala 1.15 lo recupera
+   (il disegno passa dall'86% al 99% del riquadro) senza spostare il layout
+   e senza tagli, perché a debordare sono solo i pixel trasparenti.
+   Ombra ridotta di 1/1.15: il transform scala anche il filtro. */
 .parents-editorial-visual img {
-  filter: drop-shadow(0 22px 40px rgba(0, 0, 0, 0.25));
+  filter: drop-shadow(0 19px 35px rgba(0, 0, 0, 0.25));
+  transform: scale(1.15);
 }
 
-/* 4b. Storie: le copertine galleggiano sulla notte, nessun contenitore */
+/* 4b. Storie: le copertine galleggiano sulla notte, nessun contenitore.
+   Larghezza tarata sull'arco: 5 carte (4x186 + 232) + 4 gap da 22 = 1064,
+   piu 20px di respiro per lato. La sesta carta cade esattamente fuori dal
+   bordo di clipping, quindi nessuna copertina resta tagliata a meta e gli
+   scarti destro e sinistro sono identici. */
 .story-rail {
-  max-width: none;
+  max-width: 1104px;
   min-height: 430px;
-  padding: 42px 44px 30px;
+  padding: 42px 20px 30px;
   border: 0;
   border-radius: 0;
   background: none;
@@ -2777,26 +2594,18 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
   box-shadow: 0 0 25px rgba(251, 191, 36, 0.22);
 }
 
-/* 5b. Buonanotte: luce da comodino attorno al dispositivo.
-   La grafica promo resta intera (08-asset-map): si fonde con
-   un alone esterno, non con una maschera sui suoi bordi. */
-.bedtime-promo::before {
+/* 5b. Buonanotte: alone notturno lilla/ambra dietro la scena, mai
+   sull'illustrazione. Il blur agisce solo sullo pseudo-elemento. */
+.bedtime-stage::before {
   position: absolute;
   z-index: -1;
-  inset: -16% -12%;
+  inset: 8% -6%;
   background:
-    radial-gradient(ellipse at 50% 52%, rgba(255, 198, 116, 0.3), transparent 58%),
-    radial-gradient(ellipse at 50% 46%, rgba(168, 150, 255, 0.16), transparent 68%);
+    radial-gradient(ellipse at 50% 54%, rgba(255, 198, 116, 0.16), transparent 58%),
+    radial-gradient(ellipse at 50% 48%, rgba(168, 150, 255, 0.12), transparent 70%);
   content: "";
-  filter: blur(26px);
+  filter: blur(30px);
   pointer-events: none;
-}
-
-.bedtime-promo .asset-image {
-  box-shadow:
-    0 0 60px rgba(255, 196, 110, 0.24),
-    0 0 130px rgba(255, 178, 96, 0.14),
-    0 34px 70px rgba(2, 3, 22, 0.52);
 }
 
 /* Transizioni riallineate alla nuova notte */
@@ -2826,11 +2635,6 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
 @keyframes star-shimmer {
   0%, 100% { opacity: 0.2; transform: scale(0.8); }
   50% { opacity: 1; transform: scale(1.5); }
-}
-
-@keyframes voice-pulse {
-  0%, 100% { height: 8px; opacity: 0.54; }
-  50% { height: 24px; opacity: 1; }
 }
 
 @keyframes scroll-cue {
@@ -2872,7 +2676,6 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
   }
 
   .voice-layout {
-    grid-template-columns: minmax(0, 1.75fr) minmax(310px, 0.8fr);
     gap: 48px;
   }
 
@@ -2943,14 +2746,7 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
   }
 
   .voice-layout {
-    grid-template-columns: 60% 40%;
-    gap: 24px;
-  }
-
-  .voice-fiocco {
-    right: -18px;
-    bottom: -8px;
-    width: 134px;
+    gap: 40px;
   }
 
   .values-block {
@@ -2960,28 +2756,6 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
 
   .values-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .bedtime-stage {
-    width: 920px;
-  }
-
-  .bedtime-promo {
-    left: 80px;
-    width: 760px;
-  }
-
-  .bedtime-character {
-    bottom: 42px;
-    width: 120px;
-  }
-
-  .bedtime-guizzino {
-    left: -40px;
-  }
-
-  .bedtime-lina {
-    right: -40px;
   }
 
   .languages-layout {
@@ -3001,17 +2775,6 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
     gap: 28px;
   }
 
-  .final-cast {
-    right: 20px;
-    left: 20px;
-  }
-
-  .final-guizzino { left: 0; width: 108px; }
-  .final-nocciolina { left: 13.5%; width: 112px; }
-  .final-fiocco { left: 27.5%; width: 120px; }
-  .final-lina { left: 42.5%; width: 96px; }
-  .final-stella { left: 54.5%; width: 92px; }
-  .final-princesses { width: 280px; }
 }
 
 @media (max-width: 820px) {
@@ -3189,11 +2952,12 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
     background: rgba(23, 12, 53, 0.78);
   }
 
+  /* Sotto gli 820px prima il testo, poi l'illustrazione a piena larghezza */
   .voice-layout {
     display: flex;
     flex-direction: column;
-    gap: 74px;
-    min-height: 880px;
+    gap: 40px;
+    min-height: 0;
   }
 
   .voice-copy {
@@ -3202,13 +2966,6 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
 
   .voice-visual {
     width: 100%;
-    margin-top: 18px;
-  }
-
-  .voice-fiocco {
-    right: 3%;
-    bottom: -18px;
-    width: 126px;
   }
 
   .voice-copy {
@@ -3242,8 +2999,10 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
     max-width: 580px;
   }
 
+  /* Sotto gli 820px l'altezza la detta la scena: i vecchi min-height
+     erano tarati sul banner e sui personaggi separati. */
   .bedtime {
-    min-height: 920px;
+    min-height: 0;
     padding-top: 72px;
   }
 
@@ -3253,33 +3012,6 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
 
   .bedtime-stage {
     width: 100%;
-    height: 530px;
-  }
-
-  .bedtime-promo {
-    top: 68px;
-    left: 50%;
-    width: min(700px, 96vw);
-    transform: translateX(-50%);
-  }
-
-  .bedtime-ground {
-    right: -10%;
-    left: -10%;
-    bottom: -20px;
-  }
-
-  .bedtime-character {
-    bottom: -25px;
-    width: 104px;
-  }
-
-  .bedtime-guizzino {
-    left: -16px;
-  }
-
-  .bedtime-lina {
-    right: -16px;
   }
 
   .languages {
@@ -3340,8 +3072,10 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
     margin-inline: auto;
   }
 
+  /* Sotto gli 820px l'altezza la detta la scena: un min-height fisso
+     lascerebbe il tableau sospeso sopra il footer. */
   .final-cta {
-    min-height: 930px;
+    min-height: 0;
     padding-top: 72px;
   }
 
@@ -3350,24 +3084,12 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
     margin-top: 44px;
   }
 
+  /* In percentuale: la fascia trasparente dell'asset scala con la
+     larghezza, quindi il recupero deve scalare insieme a lei. */
   .final-stage {
-    right: -20px;
-    left: -20px;
-    height: 470px;
+    width: 100%;
+    margin-top: -6%;
   }
-
-  .final-cast {
-    right: 4%;
-    left: 4%;
-    bottom: 72px;
-  }
-
-  .final-guizzino { left: 0; width: 86px; }
-  .final-nocciolina { left: 13.2%; width: 88px; }
-  .final-fiocco { left: 26.5%; width: 96px; }
-  .final-lina { left: 41%; width: 78px; }
-  .final-stella { left: 53%; width: 76px; }
-  .final-princesses { width: 232px; }
 
   .footer-grid {
     grid-template-columns: 1fr;
@@ -3480,12 +3202,7 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
   }
 
   .voice-layout {
-    min-height: 830px;
-  }
-
-  .voice-fiocco {
-    bottom: -12px;
-    width: 100px;
+    min-height: 0;
   }
 
   .stories {
@@ -3548,35 +3265,7 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
   }
 
   .bedtime {
-    min-height: 850px;
-  }
-
-  .bedtime-stage {
-    height: 430px;
-  }
-
-  .bedtime-promo {
-    top: 54px;
-    width: 96vw;
-  }
-
-  .bedtime-ground {
-    right: -27%;
-    left: -27%;
-    height: 240px;
-  }
-
-  .bedtime-character {
-    bottom: -18px;
-    width: 78px;
-  }
-
-  .bedtime-guizzino {
-    left: 0;
-  }
-
-  .bedtime-lina {
-    right: 0;
+    min-height: 0;
   }
 
   .languages {
@@ -3650,7 +3339,7 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
   }
 
   .final-cta {
-    min-height: 800px;
+    min-height: 0;
   }
 
   .final-copy {
@@ -3661,29 +3350,6 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
     font-size: 1rem;
   }
 
-  .final-stage {
-    right: -34%;
-    left: -34%;
-    height: 360px;
-  }
-
-  .final-ground {
-    height: 300px;
-  }
-
-  .final-cast {
-    right: 19%;
-    left: 19%;
-    bottom: 54px;
-    height: 195px;
-  }
-
-  .final-guizzino { left: 0; width: 78px; }
-  .final-nocciolina { left: 13%; width: 80px; }
-  .final-fiocco { left: 26%; width: 88px; }
-  .final-lina { left: 40%; width: 70px; }
-  .final-stella { left: 51%; width: 70px; }
-  .final-princesses { right: 0; width: 205px; }
 }
 
 @media (max-width: 400px) {
@@ -3728,14 +3394,6 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
     min-height: 1710px;
   }
 
-  .bedtime {
-    min-height: 865px;
-  }
-
-  .bedtime-character {
-    bottom: 20px;
-  }
-
   .languages {
     min-height: 815px;
   }
@@ -3744,38 +3402,17 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
     flex-wrap: nowrap;
   }
 
-  .final-cast {
-    bottom: 34px;
-    height: 250px;
-  }
-
-  .final-guizzino { left: 0; bottom: 0; width: 56px; }
-  .final-nocciolina { left: 18%; bottom: 0; width: 58px; }
-  .final-fiocco { left: 37%; bottom: 0; width: 64px; }
-  .final-lina { left: 58%; bottom: 0; width: 52px; }
-  .final-stella { left: 75%; bottom: 0; width: 52px; }
-  .final-princesses {
-    right: auto;
-    bottom: 110px;
-    left: 50%;
-    width: 168px;
-    transform: translateX(-50%);
-  }
-
 }
 
 @media (max-width: 1024px) {
-  .voice-visual { transform: translateX(-12px); }
-  .voice-signal { right: 72px; bottom: 38px; }
-  .story-rail { max-width: 900px; }
+  /* 4 carte intere (648) + 2x20: la quinta resta fuori dal clip */
+  .story-rail { max-width: 896px; }
   .parents-editorial-layout { gap: 34px; }
 }
 
 @media (max-width: 820px) {
   .scene-edge::after { height: 64px; }
   .hero-copy { text-shadow: 0 2px 18px rgba(12, 7, 38, 0.4); }
-  .voice-visual { transform: none; }
-  .voice-signal { right: 82px; bottom: 26px; transform: scale(0.88); }
   .story-rail {
     max-width: 100%;
     min-height: 366px;
@@ -3783,7 +3420,6 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
     border-radius: 38px 20px 34px 16px;
   }
   .values-block { padding-top: 38px; }
-  .bedtime-stage::before { right: 4%; left: 4%; }
   .language-story { max-width: 100%; }
   .parents-editorial-visual { transform: none; }
 }
@@ -3791,12 +3427,10 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
 @media (max-width: 620px) {
   .atmosphere i:nth-child(n + 9) { display: none; }
   .mode-card:hover { transform: translateY(-4px); }
-  .voice-signal { right: 62px; bottom: 20px; transform: scale(0.76); }
   .story-rail { min-height: 314px; padding: 22px 18px 32px; }
   .story-card,
   .story-card.is-featured { opacity: 1; }
   .values-block { padding-inline: 18px; }
-  .bedtime-stage::before { top: 26px; height: 250px; }
   .language-story { padding: 14px 10px 8px; border-radius: 22px 12px; }
   .language-story > p { font-size: 1.18rem; }
 }
@@ -3862,6 +3496,12 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
   .story-rail { perspective: 900px; }
 }
 
+/* Fascia 821-935px: il contenitore non arriva a ospitare la quarta
+   copertina intera, quindi il rail si ferma a tre invece di tagliarla. */
+@media (min-width: 821px) and (max-width: 935px) {
+  .story-rail { max-width: 684px; }
+}
+
 @media (max-width: 820px) {
   /* La notte resta notte: nessun velo chiaro sulle lingue */
   .languages .scene-veil {
@@ -3895,8 +3535,25 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
     opacity: 1;
   }
 
-  .story-card.is-featured { transform: translateY(-8px) scale(1.02); }
-  .story-rail { min-height: 0; padding: 22px 18px 26px; }
+  /* Senza scala: sotto gli 820px la carta in evidenza e l'ultima del rail
+     e l'1.02 la faceva debordare di ~3px oltre il bordo. Resta in risalto
+     con la cornice dorata e il rialzo. */
+  .story-card.is-featured { transform: translateY(-8px); }
+  .story-rail { min-height: 0; padding: 22px 18px 26px; scroll-padding-inline: 18px; }
+
+  /* Tre copertine intere riempiono esattamente il rail: la quarta cade
+     fuori dal bordo di clipping, quindi nessun taglio a meta e scarti
+     identici a destra e a sinistra a qualsiasi larghezza. */
+  .story-card:nth-child(n),
+  .story-card.is-featured { flex-basis: calc((100% - 44px) / 3); }
+}
+
+/* Sotto i 620px lo stesso criterio, con due copertine intere */
+@media (max-width: 620px) {
+  .story-rail { padding-inline: 14px; scroll-padding-inline: 14px; }
+
+  .story-card:nth-child(n),
+  .story-card.is-featured { flex-basis: calc((100% - 14px) / 2); }
 }
 
 @media (max-width: 560px) {

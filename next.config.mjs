@@ -4,6 +4,7 @@ const nextConfig = {
   distDir: "dist",
   images: { unoptimized: true },
   trailingSlash: true,
+  devIndicators: false,
 };
 
 export default nextConfig;

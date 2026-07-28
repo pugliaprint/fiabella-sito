@@ -123,15 +123,14 @@ export function HomePage({ copy }: { copy: Copy }) {
           <Atmosphere variant="fireflies" />
           <div className="container voice-layout">
             <Reveal className="voice-visual">
-              <div className="promo-panel">
-                <AssetFrame asset={assets.promos.recording} sizes="(max-width: 820px) 94vw, 720px" />
-              </div>
-              <div className="voice-fiocco">
-                <Character name="fiocco" sizes="150px" />
-              </div>
-              <div className="voice-signal" aria-hidden="true">
-                {Array.from({ length: 9 }, (_, index) => <i key={index} />)}
-              </div>
+              <Image
+                src={assets.sections.voice.src}
+                alt=""
+                width={assets.sections.voice.width}
+                height={assets.sections.voice.height}
+                sizes="(max-width: 820px) 92vw, 660px"
+                loading="lazy"
+              />
             </Reveal>
             <Reveal className="section-copy voice-copy">
               <p className="eyebrow">{copy.voice.eyebrow}</p>
@@ -175,14 +174,14 @@ export function HomePage({ copy }: { copy: Copy }) {
               <p>{copy.bedtime.text}</p>
             </Reveal>
             <Reveal className="bedtime-stage">
-              <div className="bedtime-promo">
-                <AssetFrame asset={assets.promos.bedtime} sizes="(max-width: 820px) 94vw, 880px" />
-              </div>
-              <div className="bedtime-ground">
-                <Ground src={assets.grounds.stage} sizes="980px" />
-              </div>
-              <div className="bedtime-character bedtime-guizzino"><Character name="guizzino" sizes="145px" /></div>
-              <div className="bedtime-character bedtime-lina"><Character name="lina" sizes="145px" /></div>
+              <Image
+                src={assets.sections.bedtime.src}
+                alt=""
+                width={assets.sections.bedtime.width}
+                height={assets.sections.bedtime.height}
+                sizes="(max-width: 820px) 100vw, 900px"
+                loading="lazy"
+              />
             </Reveal>
           </div>
         </section>
@@ -257,17 +256,14 @@ export function HomePage({ copy }: { copy: Copy }) {
               <strong>{copy.final.closing}</strong>
             </Reveal>
             <Reveal className="final-stage">
-              <div className="final-ground">
-                <Ground src={assets.grounds.stage} sizes="1080px" />
-              </div>
-              <div className="final-cast">
-                <div className="final-character final-guizzino"><Character name="guizzino" sizes="125px" /></div>
-                <div className="final-character final-nocciolina"><Character name="nocciolina" sizes="125px" /></div>
-                <div className="final-character final-fiocco"><Character name="fiocco" sizes="135px" /></div>
-                <div className="final-character final-lina"><Character name="lina" sizes="115px" /></div>
-                <div className="final-character final-stella"><Character name="stella" sizes="110px" /></div>
-                <div className="final-character final-princesses"><Character name="princesses" sizes="330px" /></div>
-              </div>
+              <Image
+                src={assets.sections.finalCta.src}
+                alt=""
+                width={assets.sections.finalCta.width}
+                height={assets.sections.finalCta.height}
+                sizes="(max-width: 820px) 100vw, 1000px"
+                loading="lazy"
+              />
             </Reveal>
           </div>
         </section>

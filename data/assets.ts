@@ -35,6 +35,24 @@ export const assets = {
     stage: "/grounds/palco_incantato_con_lanterne_e_fiori.png",
   },
   sections: {
+    voice: {
+      src: "/sections/fiabella-voce-che-conoscono.png",
+      width: 1536,
+      height: 1024,
+      label: "Un tablet con una fiaba illustrata, un microfono dorato e Fiocco l'unicorno nel giardino incantato",
+    },
+    bedtime: {
+      src: "/sections/fiabella-buonanotte.png",
+      width: 1536,
+      height: 1024,
+      label: "Guizzino addormentato sotto una coperta stellata accanto al tablet in Modalita buonanotte, con Lina e una lanterna",
+    },
+    finalCta: {
+      src: "/sections/fiabella-cta-finale.png",
+      width: 1536,
+      height: 1024,
+      label: "Guizzino, Nocciolina, Fiocco, Lina, Stella e le principesse sul sentiero illuminato del Regno di Fiabella",
+    },
     languages: {
       src: "/sections/fiabella-lingue-bandiere.png",
       width: 1536,
