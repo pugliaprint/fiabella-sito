@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Lora } from "next/font/google";
+import { Lora, Playfair_Display } from "next/font/google";
 import { assets } from "@/data/assets";
 import "./globals.css";
 
@@ -19,6 +19,14 @@ const lora = Lora({
   weight: ["400"],
   style: ["italic"],
   variable: "--font-lora",
+  display: "swap",
+});
+
+// Solo per i titoli H1/H2: font display elegante, distinto dal sans arrotondato.
+const playfair = Playfair_Display({
+  subsets: ["latin", "latin-ext"],
+  weight: ["700"],
+  variable: "--font-playfair",
   display: "swap",
 });
 
@@ -51,5 +59,9 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="it"><body className={`${baloo.variable} ${lora.variable}`}>{children}</body></html>;
+  return (
+    <html lang="it" className={`${baloo.variable} ${lora.variable} ${playfair.variable}`}>
+      <body>{children}</body>
+    </html>
+  );
 }

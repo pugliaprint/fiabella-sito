@@ -14,6 +14,7 @@
   --muted: #655e78;
   --line: rgba(54, 42, 98, 0.16);
   --heading: var(--font-baloo), "Arial Rounded MT Bold", sans-serif;
+  --display: var(--font-playfair), Georgia, serif;
 }
 
 * {
@@ -3654,6 +3655,59 @@ h2 { font-size: clamp(2.3rem, 3.4vw, 3.6rem); }
 @media (max-width: 560px) {
   .language-option { padding: 8px 14px 8px 8px; font-size: 0.94rem; }
   .language-badge { width: 27px; height: 27px; font-size: 0.71rem; }
+}
+
+/* --- Rifinitura finale: titoli in serif display, griglia lingue e card valori --- */
+
+/* Solo H1/H2 in serif elegante; H3 resta nel sans arrotondato (badge, card, etichette). */
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: -0.008em;
+}
+
+/* Griglia lingue 2x2 più spaziosa, card in vetro con bordo ambra tenue */
+.language-options {
+  gap: 18px;
+  max-width: 460px;
+}
+
+.language-option {
+  min-height: 64px;
+  padding: 14px 20px 14px 14px;
+  border: 1px solid rgba(251, 191, 36, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.language-option:hover {
+  border-color: rgba(251, 191, 36, 0.5);
+}
+
+.language-option.is-active {
+  border-color: rgba(251, 191, 36, 0.7);
+}
+
+/* Il blocco valori non è più una lastra: nessuno sfondo dietro la griglia */
+.values-block {
+  border-top: 0;
+  background: none;
+}
+
+/* Le 6 miniature diventano card di vetro individuali con bagliore dorato all'hover */
+.value-story {
+  border-bottom: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.value-story:hover {
+  border-color: rgba(251, 191, 36, 0.35);
+  box-shadow: 0 0 25px rgba(251, 191, 36, 0.28);
 }
 
 @media (prefers-reduced-motion: reduce) {
