@@ -196,7 +196,7 @@ export function HomePage({ copy, locale }: { copy: Copy; locale: string }) {
           </div>
         </section>
 
-        <section className="languages scene scene-edge edge-gallery" id="lingue" data-header-theme="light">
+        <section className="languages scene scene-edge edge-gallery" id="lingue" data-header-theme="dark">
           <SceneBackdrop asset={assets.scenes.parents} />
           <div className="scene-veil" aria-hidden="true" />
           <div className="container languages-layout">
@@ -224,7 +224,7 @@ export function HomePage({ copy, locale }: { copy: Copy; locale: string }) {
           </div>
         </section>
 
-        <section className="action-parents scene scene-edge edge-night" id="genitori" data-header-theme="light">
+        <section className="action-parents scene scene-edge edge-night" id="genitori" data-header-theme="dark">
           <div className="container parents-editorial-layout">
             <Reveal className="parents-editorial-copy">
               <p className="eyebrow">{copy.parents.eyebrow}</p>
