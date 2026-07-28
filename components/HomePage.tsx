@@ -275,7 +275,12 @@ export function HomePage({ copy }: { copy: Copy }) {
             <Image src={assets.brand.appIcon.src} alt="" width={42} height={42} />
             <span>Fiabella</span>
           </div>
-          <p>{copy.footer.copyright}</p>
+          <div className="footer-meta">
+            <p>{copy.footer.copyright}</p>
+            <p className="footer-powered">
+              Powered by <a href="https://pugliaprint.com">pugliaprint</a>
+            </p>
+          </div>
           <nav aria-label="Link nel piè di pagina">
             <a href="https://fiabella.vercel.app/privacy.html">{copy.footer.privacy}</a>
             <a href="mailto:pugliaprint@gmail.com">{copy.footer.contact}</a>
