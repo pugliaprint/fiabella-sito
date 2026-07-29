@@ -69,7 +69,6 @@ export function HomePage({ copy, locale }: { copy: Copy; locale: string }) {
                 appStoreLabel={copy.a11y.appStoreLabel}
                 appStoreAlt={copy.a11y.appStoreAlt}
                 playStoreLabel={copy.a11y.playStoreLabel}
-                playStoreSoon={copy.a11y.playStoreSoon}
               />
               <p className="store-microcopy">{copy.hero.microcopy}</p>
             </Reveal>
@@ -252,7 +251,6 @@ export function HomePage({ copy, locale }: { copy: Copy; locale: string }) {
                 appStoreLabel={copy.a11y.appStoreLabel}
                 appStoreAlt={copy.a11y.appStoreAlt}
                 playStoreLabel={copy.a11y.playStoreLabel}
-                playStoreSoon={copy.a11y.playStoreSoon}
               />
               <strong>{copy.final.closing}</strong>
             </Reveal>
