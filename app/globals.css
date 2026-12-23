@@ -1698,8 +1698,22 @@ a.footer-powered {
 
 .footer-grid nav {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: 22px;
+}
+
+.parents-blog-links ul {
+  display: grid;
+  gap: 8px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.parents-blog-links a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 .footer-grid a {

@@ -6,7 +6,7 @@ import en from "@/content/en.json";
 import fr from "@/content/fr.json";
 import es from "@/content/es.json";
 
-const locales = ["it", "en", "fr", "es"] as const;
+import { SITE_LOCALES as locales } from "@/data/site";
 type Locale = (typeof locales)[number];
 
 const copyByLocale: Record<Locale, typeof it> = { it, en, fr, es };
@@ -55,14 +55,14 @@ export async function generateMetadata({
     title: meta.title,
     description: meta.description,
     alternates: {
-      canonical: `/${locale}`,
-      languages: Object.fromEntries(locales.map((key) => [key, `/${key}`])),
+      canonical: `/${locale}/`,
+      languages: Object.fromEntries(locales.map((key) => [key, `/${key}/`])),
     },
     openGraph: {
       locale: meta.ogLocale,
       title: meta.title,
       description: meta.description,
-      url: `/${locale}`,
+      url: `/${locale}/`,
     },
   };
 }

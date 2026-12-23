@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Lora, Playfair_Display } from "next/font/google";
 import { assets } from "@/data/assets";
+import { IT_HOME_PATH, SITE_URL } from "@/data/site";
 import "./globals.css";
 
 const baloo = localFont({
@@ -30,21 +31,19 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
-const siteUrl = "https://fiabella.app";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: "Fiabella — Fiabe classiche e libri illustrati per la buonanotte",
   description: "Leggi, ascolta e registra la tua voce nelle fiabe di Fiabella. Fiabe classiche e libri illustrati originali, in 4 lingue, anche offline. Scarica l'app.",
   applicationName: "Fiabella",
-  alternates: { canonical: "/it" },
+  alternates: { canonical: IT_HOME_PATH },
   openGraph: {
     type: "website",
     locale: "it_IT",
     siteName: "Fiabella",
     title: "Fiabella — Ogni sera, una nuova magia.",
     description: "L'app per la routine della buonanotte: fiabe classiche e libri illustrati da leggere insieme, registrare con la tua voce e far riascoltare ai tuoi bambini.",
-    url: "/it",
+    url: IT_HOME_PATH,
     images: [assets.brand.openGraph],
   },
   robots: { index: true, follow: true },

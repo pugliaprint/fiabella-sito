@@ -1,10 +1,13 @@
 import Image from "next/image";
 import { assets, type Asset } from "@/data/assets";
+import { articles } from "@/data/blog";
+import { articlePath } from "@/data/blog-paths";
 import { Header } from "./Header";
 import { LanguageStory } from "./LanguageStory";
 import { ModeSwitcher } from "./ModeSwitcher";
 import { ParallaxBackdrop } from "./ParallaxBackdrop";
 import { Reveal } from "./Reveal";
+import { SiteFooter } from "./SiteFooter";
 import { StoreBadges } from "./StoreBadges";
 import { StoryWorld } from "./StoryWorld";
 
@@ -222,6 +225,15 @@ export function HomePage({ copy, locale }: { copy: Copy; locale: string }) {
                   </article>
                 ))}
               </div>
+              {locale === "it" && (
+                <nav className="parents-blog-links" aria-label="Guide del blog Fiabella">
+                  <ul>
+                    {articles.map(({ slug, title, linkTitle }) => (
+                      <li key={slug}><a href={articlePath(slug)}>{linkTitle ?? title}</a></li>
+                    ))}
+                  </ul>
+                </nav>
+              )}
             </Reveal>
             <Reveal className="parents-editorial-visual">
               <Image
@@ -268,22 +280,7 @@ export function HomePage({ copy, locale }: { copy: Copy; locale: string }) {
         </section>
       </main>
 
-      <footer>
-        <div className="container footer-grid">
-          <div className="footer-brand">
-            <Image src={assets.brand.appIcon.src} alt="" width={42} height={42} />
-            <span>Fiabella</span>
-          </div>
-          <p className="footer-meta">
-            {copy.footer.copyright} · Powered by{" "}
-            <a className="footer-powered" href="https://pugliaprint.com">pugliaprint</a>
-          </p>
-          <nav aria-label={copy.a11y.footerNav}>
-            <a href="https://fiabella.vercel.app/privacy.html">{copy.footer.privacy}</a>
-            <a href="mailto:pugliaprint@gmail.com">{copy.footer.contact}</a>
-          </nav>
-        </div>
-      </footer>
+      <SiteFooter copy={copy} />
     </>
   );
 }
